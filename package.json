@@ -1,0 +1,12 @@
+{
+  "name": "english-fun-darjah1",
+  "version": "1.0.0",
+  "description": "Bahasa Inggeris Darjah 1 Kuiz & Flashcard 3D",
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}
