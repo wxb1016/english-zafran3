@@ -1,0 +1,2960 @@
+```html
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Bahasa Inggeris Darjah 1 • Kuiz & Flashcard 3D Dwi Bahasa</title>
+<meta name="description" content="Aplikasi pembelajaran Bahasa Inggeris Darjah 1 interaktif 3D dengan 300 soalan bergambar, flashcard, audio dwi bahasa, graf donat dan cara mendapatkan jawapan.">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f7ff;
+    --bg2: #fff7ed;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --primary: #4f46e5;
+    --primary-2: #7c3aed;
+    --good: #10b981;
+    --good-dark: #059669;
+    --good-bg: #ecfdf5;
+    --bad: #f43f5e;
+    --bad-dark: #e11d48;
+    --bad-bg: #fff1f2;
+    --amber: #f59e0b;
+    --amber-bg: #fffbeb;
+    --sky: #0ea5e9;
+    --ring-empty: #e2e8f0;
+    --shadow-lg: 0 18px 40px -12px rgba(30, 41, 59, 0.16);
+    --shadow-md: 0 10px 24px -8px rgba(30, 41, 59, 0.12);
+    --radius: 26px;
+    --font-display: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-body: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: radial-gradient(circle at 12% 10%, #e0e7ff 0%, transparent 42%),
+                radial-gradient(circle at 88% 12%, #fef3c7 0%, transparent 38%),
+                radial-gradient(circle at 80% 90%, #dcfce7 0%, transparent 42%),
+                radial-gradient(circle at 12% 85%, #fce7f3 0%, transparent 40%),
+                var(--bg);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  /* Decorative floating blobs */
+  .bg-blobs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .bg-blobs span {
+    position: absolute;
+    border-radius: 999px;
+    opacity: 0.35;
+    animation: floatBlob 14s ease-in-out infinite;
+  }
+  .bg-blobs span:nth-child(1) { width: 220px; height: 220px; background: #a5b4fc; top: 6%; left: -60px; }
+  .bg-blobs span:nth-child(2) { width: 180px; height: 180px; background: #fcd34d; top: 45%; right: -50px; animation-delay: -4s; }
+  .bg-blobs span:nth-child(3) { width: 240px; height: 240px; background: #6ee7b7; bottom: -70px; left: 22%; animation-delay: -8s; }
+  @keyframes floatBlob {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-20px) scale(1.06); }
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 16px 48px;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 18px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--ink);
+  }
+  .brand small {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #eef2ff;
+    padding: 5px;
+    border-radius: 16px;
+  }
+  .nav-btn {
+    border: 0;
+    background: transparent;
+    color: #4338ca;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.7); }
+  .nav-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.32);
+    transform: translateY(-1px);
+  }
+
+  .top-tools {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .tool-btn {
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.2s, background 0.2s;
+  }
+  .tool-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .tool-btn.off { opacity: 0.55; background: #f1f5f9; }
+  .score-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .score-pill .g { color: var(--good-dark); }
+  .score-pill .b { color: var(--bad-dark); }
+
+  /* VIEWS */
+  .view { display: none; animation: viewIn 0.38s cubic-bezier(.22,1,.36,1); }
+  .view.active { display: block; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    margin: 4px auto 12px;
+    max-width: 780px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 2px solid #c7d2fe;
+    color: #4338ca;
+    font-weight: 800;
+    font-size: 0.82rem;
+    box-shadow: 0 4px 12px rgba(79,70,229,0.1);
+  }
+  .hero h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+    margin: 10px 0 6px;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #312e81, #4f46e5, #0891b2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  /* 3D UNIT CAROUSEL */
+  .carousel3d-wrap {
+    position: relative;
+    margin: 10px auto 16px;
+    padding: 20px 0 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+  .carousel3d-stage {
+    width: 100%;
+    height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-perspective: 1200px;
+    perspective: 1200px;
+    touch-action: pan-y;
+    user-select: none;
+    position: relative;
+  }
+  .carousel3d-ring {
+    width: 260px;
+    height: 320px;
+    position: relative;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(.2,.85,.25,1);
+  }
+  .unit3d-card {
+    position: absolute;
+    inset: 0;
+    width: 260px;
+    height: 320px;
+    border-radius: 26px;
+    padding: 16px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 20px 38px rgba(15, 23, 42, 0.25);
+    border: 3px solid rgba(255, 255, 255, 0.65);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .unit3d-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, rgba(255,255,255,0.28) 0%, transparent 45%, rgba(0,0,0,0.12) 100%);
+    pointer-events: none;
+  }
+  .unit3d-card > * { position: relative; z-index: 1; }
+  .unit3d-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .unit-pill {
+    background: rgba(255,255,255,0.26);
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .unit3d-emoji {
+    font-size: 4rem;
+    text-align: center;
+    line-height: 1.05;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+    margin: 4px 0;
+  }
+  .unit3d-title {
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    text-align: center;
+    line-height: 1.15;
+    margin: 0;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .unit3d-bm {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.94;
+    margin-top: 3px;
+  }
+  .unit3d-progress {
+    margin-top: 6px;
+    background: rgba(0,0,0,0.18);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .unit3d-progress > span {
+    display: block;
+    height: 100%;
+    background: #fff;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+  .unit3d-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn-white {
+    border: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 9px 6px;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(15,23,42,0.15);
+    transition: transform 0.12s;
+  }
+  .btn-white:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(15,23,42,0.15); }
+  .btn-glass {
+    border: 2px solid rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 7px 6px;
+    border-radius: 13px;
+    cursor: pointer;
+  }
+
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .round-nav {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 0;
+    background: #fff;
+    color: var(--primary);
+    font-size: 1.4rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(79,70,229,0.2), 0 4px 0 #c7d2fe;
+    transition: transform 0.15s;
+    display: grid;
+    place-items: center;
+  }
+  .round-nav:hover { transform: scale(1.06); }
+  .round-nav:active { transform: translateY(2px); }
+
+  .carousel-info {
+    background: #fff;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+    min-width: 190px;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+
+  .unit-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    max-width: 720px;
+  }
+  .u-dot {
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .u-dot.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(79,70,229,0.3);
+  }
+
+  /* UNIT GRID BELOW CAROUSEL */
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 22px 0 12px;
+  }
+  .section-head h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+  }
+  .units-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .u-tile {
+    background: #fff;
+    border-radius: 22px;
+    padding: 14px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .u-tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .u-tile-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .u-tile-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    color: #fff;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.14);
+  }
+  .u-tile-title { font-family: var(--font-display); font-size: 0.98rem; line-height: 1.15; margin: 0; }
+  .u-tile-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .u-tile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .mini-track {
+    flex: 1;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mini-track > i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--good), #34d399);
+    font-style: normal;
+  }
+  .u-tile-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    border: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 10px 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.14s, box-shadow 0.14s, filter 0.14s;
+  }
+  .btn:hover { filter: brightness(1.04); }
+  .btn:active { transform: translateY(2px); }
+  .btn-primary {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    box-shadow: 0 5px 0 #3730a3, 0 10px 20px rgba(79,70,229,0.25);
+  }
+  .btn-good {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    box-shadow: 0 5px 0 #047857;
+  }
+  .btn-amber {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #fff;
+    box-shadow: 0 5px 0 #c2410c;
+  }
+  .btn-soft {
+    background: #eef2ff;
+    color: #3730a3;
+    border: 2px solid #c7d2fe;
+  }
+  .btn-danger {
+    background: #fff1f2;
+    color: #be123c;
+    border: 2px solid #fecdd3;
+  }
+  .btn-sm { font-size: 0.82rem; padding: 8px 10px; border-radius: 12px; }
+
+  /* PANEL HEADER CONTROLS (Flashcard & Quiz) */
+  .panel-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+    padding: 12px 16px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 16px;
+  }
+  .select-pill {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 13px;
+    border: 2px solid #c7d2fe;
+    background: #f8fafc;
+    color: var(--ink);
+    cursor: pointer;
+    max-width: 100%;
+  }
+
+  /* FLASHCARD 3D CAROUSEL */
+  .fc-stage {
+    position: relative;
+    height: 455px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-perspective: 1400px;
+    perspective: 1400px;
+    overflow: hidden;
+    touch-action: pan-y;
+    margin: 4px 0 12px;
+  }
+  .fc-slot {
+    position: absolute;
+    width: min(92vw, 430px);
+    height: 415px;
+    transition: transform 0.52s cubic-bezier(.22,.85,.28,1), opacity 0.45s ease;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  .fc-slot.center { transform: translateX(0) translateZ(0) rotateY(0deg) scale(1); opacity: 1; z-index: 3; }
+  .fc-slot.prev { transform: translateX(-82%) translateZ(-220px) rotateY(32deg) scale(0.8); opacity: 0.42; z-index: 2; }
+  .fc-slot.next { transform: translateX(82%) translateZ(-220px) rotateY(-32deg) scale(0.8); opacity: 0.42; z-index: 2; }
+  .fc-slot.hidden-l { transform: translateX(-140%) translateZ(-360px) rotateY(45deg) scale(0.6); opacity: 0; pointer-events: none; }
+  .fc-slot.hidden-r { transform: translateX(140%) translateZ(-360px) rotateY(-45deg) scale(0.6); opacity: 0; pointer-events: none; }
+
+  .fc-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(.22,1,.36,1);
+  }
+  .fc-slot.flipped .fc-inner {
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
+  }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    box-shadow: 0 24px 48px -14px rgba(15, 23, 42, 0.25);
+    border: 4px solid rgba(255,255,255,0.92);
+    overflow: hidden;
+  }
+  .fc-front { color: #fff; }
+  .fc-back {
+    background: #ffffff;
+    color: var(--ink);
+    -webkit-transform: rotateY(180deg);
+    transform: rotateY(180deg);
+  }
+  .fc-tag-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .fc-chip {
+    background: rgba(255,255,255,0.28);
+    border: 1px solid rgba(255,255,255,0.55);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .fc-back .fc-chip {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #3730a3;
+  }
+  .fc-visual {
+    margin: 6px auto;
+    width: 152px;
+    height: 152px;
+    border-radius: 36px;
+    background: rgba(255,255,255,0.28);
+    border: 3px solid rgba(255,255,255,0.65);
+    display: grid;
+    place-items: center;
+    font-size: 4.5rem;
+    box-shadow: inset 0 6px 14px rgba(255,255,255,0.3), 0 12px 24px rgba(0,0,0,0.14);
+    animation: bob 3.2s ease-in-out infinite;
+    text-align: center;
+    line-height: 1;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  .fc-word {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 4vw, 1.85rem);
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    margin: 4px 0;
+  }
+  .fc-prompt {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    opacity: 0.94;
+    margin: 0;
+  }
+  .fc-audio-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .audio-btn {
+    border: 2px solid rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.92);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transition: transform 0.14s;
+  }
+  .audio-btn:hover { transform: scale(1.04); }
+  .fc-back .audio-btn {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+  }
+  .flip-hint {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    opacity: 0.88;
+  }
+  .fc-back-box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin: 6px 0;
+  }
+  .fc-back-box h4 {
+    margin: 0 0 4px;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    color: #4338ca;
+  }
+  .fc-back-box p { margin: 0; font-size: 0.92rem; line-height: 1.38; font-weight: 700; }
+  .fc-answer-big {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: var(--good-dark);
+    margin: 2px 0;
+    line-height: 1.2;
+  }
+
+  /* QUIZ LAYOUT */
+  .quiz-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 18px;
+    align-items: start;
+  }
+  .quiz-card-3d-wrap {
+    -webkit-perspective: 1100px;
+    perspective: 1100px;
+  }
+  .quiz-card {
+    background: #fff;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid #f1f5f9;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    -webkit-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+  }
+  .quiz-card.shake { animation: shake 0.45s ease; }
+  .quiz-card.pop { animation: popGood 0.45s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px) rotate(-1deg); }
+    40% { transform: translateX(10px) rotate(1deg); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  @keyframes popGood {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.025); }
+    100% { transform: scale(1); }
+  }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .q-unit-badge {
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+  .q-num {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .q-progress {
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .q-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981);
+    transition: width 0.45s ease;
+  }
+
+  .q-visual-stage {
+    position: relative;
+    border-radius: 26px;
+    padding: 20px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.85);
+    box-shadow: inset 0 6px 20px rgba(255,255,255,0.45);
+  }
+  .q-visual-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+  .q-emoji-big {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(3.6rem, 9vw, 5.4rem);
+    line-height: 1.08;
+    filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.16));
+    animation: bob 3.4s ease-in-out infinite;
+    display: inline-block;
+  }
+  .q-cat-pill {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 2;
+    background: rgba(255,255,255,0.9);
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  }
+
+  .q-text-en {
+    font-family: var(--font-display);
+    font-size: clamp(1.22rem, 2.8vw, 1.58rem);
+    color: var(--ink);
+    margin: 0 0 6px;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .q-text-bm {
+    font-size: clamp(0.95rem, 2vw, 1.08rem);
+    color: #475569;
+    font-weight: 700;
+    margin: 0 0 12px;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .q-audio-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .q-audio-btn {
+    border: 2px solid #c7d2fe;
+    background: #eef2ff;
+    color: #3730a3;
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 0.14s, background 0.18s;
+  }
+  .q-audio-btn:hover { background: #e0e7ff; transform: translateY(-1px); }
+
+  .hint-box {
+    background: var(--amber-bg);
+    border: 2px dashed #fbbf24;
+    border-radius: 16px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #92400e;
+    display: none;
+  }
+  .hint-box.show { display: block; animation: viewIn 0.25s ease; }
+
+  /* 2 CHOICE OPTIONS A & B */
+  .options-ab {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .opt-btn {
+    border: 3px solid #dbeafe;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    color: var(--ink);
+    border-radius: 22px;
+    padding: 16px 14px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 7px 0 #cbd5e1, 0 12px 22px rgba(15,23,42,0.08);
+    transition: transform 0.14s, border-color 0.18s, background 0.18s, box-shadow 0.14s;
+    min-height: 82px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 0 #a5b4fc, 0 16px 26px rgba(79,70,229,0.16);
+  }
+  .opt-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0 #cbd5e1; }
+  .opt-letter {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(79,70,229,0.28);
+  }
+  .opt-btn[data-letter="B"] .opt-letter {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    box-shadow: 0 4px 10px rgba(14,165,233,0.28);
+  }
+  .opt-label {
+    font-family: var(--font-display);
+    font-size: clamp(0.98rem, 2.2vw, 1.15rem);
+    font-weight: 600;
+    line-height: 1.22;
+  }
+  .opt-btn.correct {
+    border-color: var(--good);
+    background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+    box-shadow: 0 7px 0 #059669;
+    color: #064e3b;
+  }
+  .opt-btn.correct .opt-letter { background: var(--good); }
+  .opt-btn.wrong {
+    border-color: var(--bad);
+    background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+    box-shadow: 0 7px 0 #e11d48;
+    color: #881337;
+  }
+  .opt-btn.wrong .opt-letter { background: var(--bad); }
+  .opt-btn.dimmed { opacity: 0.52; }
+  .opt-btn:disabled { cursor: default; }
+
+  /* EXPLANATION / CARA MENDAPATKAN JAWAPAN */
+  .explain-panel {
+    margin-top: 16px;
+    border-radius: 22px;
+    padding: 16px;
+    display: none;
+    border: 3px solid transparent;
+  }
+  .explain-panel.show { display: block; animation: viewIn 0.3s ease; }
+  .explain-panel.is-good { background: var(--good-bg); border-color: #6ee7b7; }
+  .explain-panel.is-bad { background: var(--bad-bg); border-color: #fda4af; }
+  .exp-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 1.16rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .explain-panel.is-good .exp-title { color: #065f46; }
+  .explain-panel.is-bad .exp-title { color: #9f1239; }
+  .exp-steps {
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 8px 0 12px;
+    font-size: 0.92rem;
+    line-height: 1.48;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .exp-steps ol { margin: 6px 0 4px 18px; padding: 0; }
+  .exp-steps li { margin-bottom: 4px; }
+  .exp-en { color: #4338ca; font-size: 0.86rem; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1; }
+  .exp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* SIDEBAR LIVE DONUT */
+  .side-card {
+    background: #fff;
+    border-radius: 26px;
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid #f1f5f9;
+    position: sticky;
+    top: 86px;
+  }
+  .side-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    text-align: center;
+  }
+  .donut-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .donut-svg { width: 170px; height: 170px; overflow: visible; }
+  .donut-svg.sm { width: 112px; height: 112px; }
+  .donut-svg.lg { width: 220px; height: 220px; }
+  .donut-seg { transition: stroke-dasharray 0.6s cubic-bezier(.22,1,.36,1), stroke-dashoffset 0.6s cubic-bezier(.22,1,.36,1); }
+  .donut-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .lg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .lg-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+
+  .stat-grid-mini {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .stat-box {
+    border-radius: 14px;
+    padding: 8px 4px;
+    text-align: center;
+    font-family: var(--font-display);
+  }
+  .stat-box strong { display: block; font-size: 1.2rem; line-height: 1.1; }
+  .stat-box span { font-size: 0.72rem; font-weight: 700; }
+  .stat-box.g { background: var(--good-bg); color: var(--good-dark); }
+  .stat-box.b { background: var(--bad-bg); color: var(--bad-dark); }
+  .stat-box.r { background: #f1f5f9; color: #475569; }
+
+  .q-map {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .q-dot {
+    height: 26px;
+    border-radius: 8px;
+    border: 0;
+    background: #f1f5f9;
+    color: #64748b;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s;
+  }
+  .q-dot:hover { transform: scale(1.1); }
+  .q-dot.cur { outline: 2px solid var(--primary); color: var(--primary); background: #eef2ff; }
+  .q-dot.ok { background: var(--good); color: #fff; }
+  .q-dot.no { background: var(--bad); color: #fff; }
+
+  /* RESULT SUMMARY INSIDE QUIZ */
+  .summary-card {
+    background: #fff;
+    border-radius: 30px;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid #e0e7ff;
+  }
+  .stars-row { font-size: 2.7rem; letter-spacing: 6px; margin: 4px 0 8px; }
+  .summary-card h2 { font-family: var(--font-display); font-size: 1.7rem; margin: 6px 0; }
+
+  /* ANALYTICS VIEW */
+  .stats-hero {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 18px;
+    background: #fff;
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow: var(--shadow-lg);
+    border: 2px solid #f1f5f9;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .stats-unit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 14px;
+  }
+  .donut-unit-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid #f1f5f9;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s;
+  }
+  .donut-unit-card:hover { transform: translateY(-4px); }
+  .donut-unit-card h4 { margin: 0; font-family: var(--font-display); font-size: 0.98rem; line-height: 1.2; }
+  .donut-unit-card small { color: var(--muted); font-weight: 700; font-size: 0.78rem; }
+
+  .export-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* MODAL & TOAST */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 26px;
+    max-width: 460px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(15,23,42,0.35);
+    text-align: center;
+    animation: viewIn 0.25s ease;
+  }
+  .modal-box h3 { font-family: var(--font-display); margin: 0 0 8px; font-size: 1.35rem; }
+  .modal-box p { color: var(--muted); font-weight: 700; font-size: 0.94rem; margin: 0 0 18px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: #1e293b;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 300;
+    box-shadow: 0 12px 26px rgba(15,23,42,0.3);
+    transition: transform 0.3s cubic-bezier(.22,1,.36,1), opacity 0.3s;
+    opacity: 0;
+    pointer-events: none;
+    max-width: 92vw;
+    text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .quiz-layout { grid-template-columns: 1fr; }
+    .side-card { position: static; }
+    .stats-hero { grid-template-columns: 1fr; text-align: center; }
+    .export-strip { justify-content: center; }
+  }
+  @media (max-width: 680px) {
+    .app-shell { padding: 8px 10px 36px; }
+    .topbar { top: 6px; padding: 8px 10px; border-radius: 18px; }
+    .brand h1 { font-size: 1rem; }
+    .nav-tabs { width: 100%; justify-content: space-between; }
+    .nav-btn { flex: 1; justify-content: center; font-size: 0.8rem; padding: 8px 6px; }
+    .options-ab { grid-template-columns: 1fr; gap: 11px; }
+    .carousel3d-stage { height: 330px; }
+    .carousel3d-ring, .unit3d-card { width: 226px; height: 292px; }
+    .unit3d-emoji { font-size: 3.3rem; }
+    .fc-stage { height: 425px; }
+    .fc-slot { height: 398px; }
+    .fc-visual { width: 128px; height: 128px; font-size: 3.8rem; }
+    .q-map { grid-template-columns: repeat(10, 1fr); }
+    .q-dot { height: 24px; font-size: 0.68rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<div class="app-shell">
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="brand" id="brandHome" title="Kembali ke Menu 3D">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2l2.9 6.1L21 9l-4.5 4.4 1.1 6.2L12 16.6 6.4 19.6l1.1-6.2L3 9l6.1-.9L12 2z" fill="#fde047" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>English Fun Darjah 1</h1>
+        <small>🇲🇾 Dwi Bahasa • 10 Unit • 300 Soalan</small>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Menu Utama">
+      <button class="nav-btn active" data-view="home">🏠 Menu 3D</button>
+      <button class="nav-btn" data-view="flashcards">🃏 Flashcard 3D</button>
+      <button class="nav-btn" data-view="quiz">🎮 Kuiz 3D</button>
+      <button class="nav-btn" data-view="stats">🍩 Graf Donat</button>
+    </nav>
+
+    <div class="top-tools">
+      <div class="score-pill" title="Jumlah Betul dan Salah">
+        <span class="g">✅ <span id="topCorrect">0</span></span>
+        <span class="b">❌ <span id="topWrong">0</span></span>
+      </div>
+      <button class="tool-btn" id="speedToggle" title="Tukar kelajuan suara (Normal / Perlahan)">🐢 Normal</button>
+      <button class="tool-btn" id="soundToggle" title="Hidup/Matikan kesan bunyi & audio">🔊 Audio</button>
+    </div>
+  </header>
+
+  <!-- VIEW 1: MENU 3D -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <span class="hero-badge">✨ Kuiz Bergambar 3D • Pilihan A &amp; B • Audio Dwi Bahasa</span>
+      <h2>Jom Belajar Bahasa Inggeris Darjah 1!</h2>
+      <p>Putar Carousel 3D di bawah, pilih mana-mana 10 Unit (30 soalan setiap unit = 300 soalan) dan lihat Graf Donat kemajuan anda!</p>
+    </div>
+
+    <div class="carousel3d-wrap">
+      <div class="carousel3d-stage" id="unitCarouselStage" aria-label="Carousel 3D Unit">
+        <div class="carousel3d-ring" id="unitCarouselRing"></div>
+      </div>
+
+      <div class="carousel-controls">
+        <button class="round-nav" id="uPrevBtn" aria-label="Unit Sebelumnya">‹</button>
+        <div class="carousel-info" id="unitCarouselInfo">Unit 1 / 10</div>
+        <button class="round-nav" id="uNextBtn" aria-label="Unit Seterusnya">›</button>
+      </div>
+
+      <div class="unit-dots" id="unitDots"></div>
+    </div>
+
+    <div class="section-head">
+      <h3>📚 Semua 10 Unit (30 Soalan Setiap Unit)</h3>
+      <button class="btn btn-soft btn-sm" id="openDownloadModalBtn">⬇️ Muat Turun / Simpan</button>
+    </div>
+    <div class="units-grid" id="unitsGrid"></div>
+  </section>
+
+  <!-- VIEW 2: FLASHCARD 3D -->
+  <section id="view-flashcards" class="view">
+    <div class="panel-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <label for="fcUnitSelect" style="font-family:var(--font-display);font-weight:700;">Unit:</label>
+        <select id="fcUnitSelect" class="select-pill"></select>
+        <button class="btn btn-soft btn-sm" id="fcShuffleBtn">🔀 Kocok</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span id="fcCounter" style="font-family:var(--font-display);font-weight:700;color:var(--primary);">Kad 1 / 30</span>
+        <button class="btn btn-primary btn-sm" id="fcGoQuizBtn">🎮 Mula Kuiz Unit Ini</button>
+      </div>
+    </div>
+
+    <div class="fc-stage" id="fcStage" aria-label="Carousel Flashcard 3D"></div>
+
+    <div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;">
+      <button class="round-nav" id="fcPrevBtn" aria-label="Kad Sebelumnya">‹</button>
+      <button class="btn btn-amber" id="fcFlipBtn">🔄 Pusing Kad 3D</button>
+      <button class="round-nav" id="fcNextBtn" aria-label="Kad Seterusnya">›</button>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-weight:700;font-size:0.86rem;margin-top:10px;">
+      💡 Petua: Ketuk kad untuk pusing 3D • Leret kiri/kanan pada telefon • Kekunci ← → &amp; Space pada komputer.
+    </p>
+  </section>
+
+  <!-- VIEW 3: KUIZ 3D -->
+  <section id="view-quiz" class="view">
+    <div class="panel-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <select id="qUnitSelect" class="select-pill"></select>
+        <select id="qModeSelect" class="select-pill">
+          <option value="all">Semua 30 Soalan</option>
+          <option value="random10">10 Soalan Rawak</option>
+          <option value="wrong">Ulang Soalan Salah</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="qStartBtn">↻ Mula Semula</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-soft btn-sm" id="qGoFlashBtn">🃏 Flashcard</button>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <div>
+        <div class="quiz-card-3d-wrap" id="quizMainArea"></div>
+      </div>
+
+      <aside class="side-card">
+        <h3>🍩 Graf Donat Semasa</h3>
+        <div class="donut-wrap" id="liveDonut"></div>
+        <div class="stat-grid-mini">
+          <div class="stat-box g"><strong id="sideOk">0</strong><span>Betul</span></div>
+          <div class="stat-box b"><strong id="sideNo">0</strong><span>Salah</span></div>
+          <div class="stat-box r"><strong id="sideRem">30</strong><span>Baki</span></div>
+        </div>
+        <h4 style="font-family:var(--font-display);font-size:0.86rem;margin:14px 0 6px;color:var(--muted);">Peta Soalan:</h4>
+        <div class="q-map" id="qMap"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 4: GRAF DONAT & ANALISIS -->
+  <section id="view-stats" class="view">
+    <div class="stats-hero">
+      <div class="donut-wrap" id="overallDonut"></div>
+      <div>
+        <span class="hero-badge">📊 Analisis Kemajuan Keseluruhan</span>
+        <h2 style="font-family:var(--font-display);margin:10px 0 6px;font-size:1.65rem;">Prestasi Bahasa Inggeris Darjah 1</h2>
+        <p id="overallSummaryText" style="color:var(--muted);font-weight:700;margin:0 0 10px;"></p>
+        <div class="export-strip">
+          <button class="btn btn-primary btn-sm" id="dlReportHtmlBtn">📄 Muat Turun Laporan (HTML)</button>
+          <button class="btn btn-good btn-sm" id="dlReportCsvBtn">📊 Muat Turun Data (CSV)</button>
+          <button class="btn btn-soft btn-sm" id="dlAppFileBtn">⬇️ Muat Turun index.html</button>
+          <button class="btn btn-danger btn-sm" id="resetAllBtn">🗑️ Set Semula Rekod</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h3>🍩 Graf Donat Mengikut Unit (Unit 1 – Unit 10)</h3>
+    </div>
+    <div class="stats-unit-grid" id="unitDonutGrid"></div>
+  </section>
+
+  <footer class="footer-note">
+    Dibina dengan HTML5, CSS3 &amp; JavaScript moden • Berfungsi terus di Safari, Chrome &amp; Edge • Sedia untuk GitHub Pages.<br>
+    Semua rekod markah disimpan secara selamat pada peranti ini (localStorage).
+  </footer>
+</div>
+
+<!-- CONFIRM / DOWNLOAD MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 id="modalTitle">Tajuk</h3>
+    <p id="modalBody">Penerangan</p>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     DATA LENGKAP: 10 UNIT × 30 SOALAN = 300 SOALAN DWI BAHASA
+     Format setiap item:
+     [visual, enPrompt, bmPrompt, correctAnswer, wrongAnswer, tipBM, tipEN, category]
+     Nota: Pilihan A/B dikocok secara automatik supaya jawapan tepat sentiasa adil.
+     ===================================================================== */
+  const UNITS = [
+    {
+      id: 1, title: "Unit 1: Hello, Friends!", bm: "Hai, Kawan-kawan!", icon: "👋",
+      color: "#6366f1", grad: "linear-gradient(135deg,#6366f1,#3b82f6)", bgSoft: "linear-gradient(135deg,#eef2ff,#dbeafe)",
+      items: [
+        // 1-5
+        ["👋", "You meet your friend in the morning. Say ___!", "Kamu berjumpa kawan pada waktu pagi. Ucapkan ___!", "Hello! (Hai!)", "Goodbye! (Selamat tinggal!)", "Gambar menunjukkan tangan melambai mesra apabila baru berjumpa kawan.", "The waving hand shows greeting someone when you meet.", "Greeting"],
+        ["🌅", "At 7:00 in the morning, we say ___.", "Pada pukul 7 pagi, kita ucapkan ___.", "Good morning (Selamat pagi)", "Good night (Selamat malam)", "Waktu matahari baru terbit ialah pagi (morning).", "Sunrise means it is morning.", "Greeting"],
+        ["🌙", "Before going to sleep at night, say ___.", "Sebelum tidur pada waktu malam, ucapkan ___.", "Good night (Selamat malam)", "Good afternoon (Selamat tengah hari)", "Bulan menandakan waktu malam untuk tidur.", "The moon shows nighttime before sleeping.", "Greeting"],
+        ["🙋‍♂️", "To tell your name, say: 'My ___ is Ali.'", "Untuk beritahu nama, kata: '___ saya ialah Ali.'", "name (nama)", "chair (kerusi)", "'Ali' ialah nama seorang budak, bukan perabot.", "'Ali' is a person's name.", "Introduction"],
+        ["🤝", "Your friend gives you a pencil. Say ___!", "Kawan memberi kamu pensel. Ucapkan ___!", "Thank you (Terima kasih)", "Sorry (Maaf)", "Apabila orang membantu atau memberi barang, kita ucap terima kasih.", "We say 'Thank you' when someone gives us something.", "Polite"],
+        // 6-10
+        ["😊", "How do you ask about your friend's feeling?", "Bagaimana cara bertanya khabar kawan?", "How are you? (Apa khabar?)", "Where is my bag? (Mana beg saya?)", "Bertanya khabar bermaksud menanyakan keadaan kawan.", "Asking how someone feels uses 'How are you?'.", "Greeting"],
+        ["😁", "Reply to 'How are you?': 'I am ___, thank you!'", "Balas soalan 'Apa khabar?': 'Saya ___, terima kasih!'", "fine (sihat/baik)", "door (pintu)", "Senyuman gembira menunjukkan perasaan sihat dan baik.", "A big smile means you are feeling fine.", "Greeting"],
+        ["🚪👋", "Going home after school, we say ___.", "Pulang ke rumah selepas sekolah, kita ucap ___.", "Goodbye (Selamat tinggal)", "Hello (Hai)", "Apabila mahu berpisah atau pulang, ucap selamat tinggal.", "When leaving school, we say 'Goodbye'.", "Greeting"],
+        ["🙏", "You accidentally bump a friend. Say ___.", "Kamu terlanggar kawan secara tidak sengaja. Ucapkan ___.", "Sorry (Maaf)", "Please (Tolong)", "Apabila melakukan kesilapan kecil, kita perlu meminta maaf.", "We say 'Sorry' when we make a mistake.", "Polite"],
+        ["🤲", "To ask politely for water, say: 'Water, ___.'", "Untuk meminta air dengan sopan: 'Air, ___.'", "please (tolong/sila)", "bye (selamat tinggal)", "Kata sopan semasa meminta sesuatu ialah 'please'.", "Use 'please' to ask politely.", "Polite"],
+        // 11-15
+        ["👦", "For one boy, we use the pronoun ___.", "Untuk seorang budak lelaki, kita guna kata ganti ___.", "He (Dia lelaki)", "She (Dia perempuan)", "'He' digunakan untuk lelaki sahaja.", "'He' is for a boy or man.", "Grammar"],
+        ["👧", "For one girl, we use the pronoun ___.", "Untuk seorang budak perempuan, kita guna kata ganti ___.", "She (Dia perempuan)", "He (Dia lelaki)", "'She' digunakan untuk perempuan sahaja.", "'She' is for a girl or woman.", "Grammar"],
+        ["👫", "Two or more friends together are called ___.", "Dua orang kawan atau lebih bersama dipanggil ___.", "friends (kawan-kawan)", "friend (seorang kawan)", "Ada lebih daripada satu orang, jadi tambah huruf 's' → friends.", "More than one friend adds 's': friends.", "Vocabulary"],
+        ["☀️", "At 2:00 PM after lunch, we say ___.", "Pada pukul 2 petang selepas makan tengah hari, kita ucap ___.", "Good afternoon (Selamat tengah hari)", "Good morning (Selamat pagi)", "Selepas pukul 12 tengah hari ialah waktu 'afternoon'.", "After 12 noon is afternoon.", "Greeting"],
+        ["1️⃣", "Which word matches the number 1?", "Perkataan manakah sepadan dengan nombor 1?", "One (Satu)", "Two (Dua)", "Bilang jari atau simbol: ada 1 sahaja → One.", "Count the symbol: there is only 1 (one).", "Numbers"],
+        // 16-20
+        ["2️⃣", "Which word matches the number 2?", "Perkataan manakah sepadan dengan nombor 2?", "Two (Dua)", "Three (Tiga)", "Nombor 2 dalam Bahasa Inggeris ialah 'Two'.", "The number 2 is spelled 'Two'.", "Numbers"],
+        ["3️⃣", "Which word matches the number 3?", "Perkataan manakah sepadan dengan nombor 3?", "Three (Tiga)", "Five (Lima)", "Urutan kiraan: one, two, three (1, 2, 3).", "Counting order: 1 one, 2 two, 3 three.", "Numbers"],
+        ["4️⃣", "Which word matches the number 4?", "Perkataan manakah sepadan dengan nombor 4?", "Four (Empat)", "One (Satu)", "Nombor 4 dieja F-O-U-R.", "Number 4 is spelled F-O-U-R.", "Numbers"],
+        ["5️⃣", "Which word matches the number 5?", "Perkataan manakah sepadan dengan nombor 5?", "Five (Lima)", "Four (Empat)", "Satu tangan mempunyai 5 jari → Five.", "One hand has five fingers.", "Numbers"],
+        ["🔤", "The word 'Hello' starts with the letter ___.", "Perkataan 'Hello' bermula dengan huruf ___.", "H", "B", "Lihat huruf pertama di hadapan perkataan Hello: H-e-l-l-o.", "The first letter of Hello is H.", "Phonics"],
+        // 21-25
+        ["👧", "What is the first letter of 'Friend'?", "Apakah huruf pertama bagi 'Friend'?", "F", "G", "Bunyi /f/ pada awal perkataan Friend ialah huruf F.", "Friend begins with the /f/ sound: letter F.", "Phonics"],
+        ["🤝", "Look at the picture. Are they friends or enemies?", "Lihat gambar. Adakah mereka kawan atau musuh?", "Friends (Kawan)", "Enemies (Musuh)", "Mereka berjabat tangan dengan mesra, bermakna mereka kawan.", "They are shaking hands nicely, so they are friends.", "Vocabulary"],
+        ["🧑‍🏫", "Who greets you at the classroom door?", "Siapakah yang menyapa kamu di pintu kelas?", "Teacher (Guru)", "Cat (Kucing)", "Orang dewasa yang mengajar di kelas ialah guru.", "The person teaching in the classroom is a teacher.", "People"],
+        ["🎂", "To ask age, say: 'How ___ are you?'", "Untuk tanya umur: 'Berapa ___ kamu?'", "old (umur/tua)", "red (merah)", "Soalan umur dalam Inggeris ialah 'How old are you?'.", "'How old are you?' asks someone's age.", "Questions"],
+        ["7️⃣", "Reply to 'How old are you?': 'I am seven ___ old.'", "Balas soalan umur: 'Saya berumur tujuh ___.'", "years (tahun)", "bags (beg)", "Umur dikira mengikut tahun → years old.", "Age is counted in years old.", "Questions"],
+        // 26-30
+        ["😄", "The child looks ___ to meet new friends.", "Budak itu kelihatan ___ berjumpa kawan baru.", "happy (gembira)", "sad (sedih)", "Senyuman lebar menunjukkan perasaan gembira.", "A wide smile means feeling happy.", "Feelings"],
+        ["💬", "Say 'Nice to ___ you!' to a new friend.", "Ucapkan 'Seronok ___ kamu!' kepada kawan baru.", "meet (berjumpa)", "eat (makan)", "Ungkapan sopan apabila berkenalan ialah 'Nice to meet you'.", "The polite phrase is 'Nice to meet you!'.", "Greeting"],
+        ["🤗", "We should be ___ to our friends.", "Kita patut bersikap ___ kepada kawan.", "kind (baik hati)", "rude (kasar)", "Berkawan baik memerlukan sikap sopan dan baik hati.", "Good friends are kind to each other.", "Values"],
+        ["👦👉👧", "'___ is my friend, Siti.' Choose the right word.", "'___ ialah kawan saya, Siti.' Pilih perkataan betul.", "She (Dia perempuan)", "It (Ia - benda)", "Siti ialah seorang budak perempuan, jadi guna 'She'.", "Siti is a girl, so we use 'She'.", "Grammar"],
+        ["👧👋👦", "Fill in: '___ name is Adam.'", "Isikan: '___ dia ialah Adam.'", "His (Milik dia lelaki)", "Her (Milik dia perempuan)", "Adam ialah nama lelaki, jadi kata milik ialah 'His'.", "Adam is a boy, so we use 'His'.", "Grammar"]
+      ]
+    },
+    {
+      id: 2, title: "Unit 2: My Happy Classroom", bm: "Kelas Ceria Saya", icon: "🎒",
+      color: "#0ea5e9", grad: "linear-gradient(135deg,#0ea5e9,#06b6d4)", bgSoft: "linear-gradient(135deg,#e0f2fe,#cffafe)",
+      items: [
+        // 1-5
+        ["✏️", "What do we use to write in our book?", "Apakah yang kita guna untuk menulis dalam buku?", "Pencil (Pensel)", "Eraser (Pemadam)", "Alat untuk menulis ialah pensel.", "A pencil is used for writing.", "Stationery"],
+        ["🧽", "What do we use to rub out mistakes?", "Apakah alat untuk memadam kesilapan pensel?", "Eraser (Pemadam)", "Ruler (Pembaris)", "Untuk memadam tulisan pensel kita gunakan pemadam (eraser).", "An eraser rubs out pencil mistakes.", "Stationery"],
+        ["📏", "Which object helps us draw a straight line?", "Benda manakah membantu melukis garisan lurus?", "Ruler (Pembaris)", "Bag (Beg)", "Pembaris mempunyai tepi lurus untuk melukis garisan.", "A ruler has a straight edge for lines.", "Stationery"],
+        ["🎒", "Where do you keep all your school books?", "Di manakah kamu menyimpan buku sekolah?", "School bag (Beg sekolah)", "Chair (Kerusi)", "Semua buku dibawa ke sekolah di dalam beg sekolah.", "We carry school books inside a school bag.", "Objects"],
+        ["📖", "We open this to read stories.", "Kita membuka benda ini untuk membaca cerita.", "Book (Buku)", "Pencil case (Bekas pensel)", "Halaman bercetak untuk membaca ialah buku.", "A book has pages for reading.", "Objects"],
+        // 6-10
+        ["🪑", "We sit on a ___ in the classroom.", "Kita duduk di atas ___ di dalam kelas.", "chair (kerusi)", "board (papan putih)", "Perabot khas untuk duduk ialah kerusi.", "We sit on a chair.", "Furniture"],
+        ["🧑‍🏫📝", "The teacher writes on the ___.", "Guru menulis di atas ___.", "whiteboard (papan putih)", "eraser (pemadam)", "Di hadapan kelas ada papan putih besar untuk guru menulis.", "Teachers write on the whiteboard.", "Furniture"],
+        ["🖍️", "Which item do we use to colour pictures?", "Apakah alat untuk mewarna gambar?", "Crayon (Krayon)", "Scissors (Gunting)", "Krayon mempunyai pelbagai warna untuk mewarna.", "Crayons are used for colouring.", "Stationery"],
+        ["✂️", "What do we use to cut paper carefully?", "Apakah alat untuk menggunting kertas?", "Scissors (Gunting)", "Glue (Gam)", "Gunting mempunyai bilah untuk memotong kertas.", "Scissors are used to cut paper.", "Stationery"],
+        ["🧴", "What sticks two pieces of paper together?", "Apakah yang melekatkan dua helai kertas?", "Glue (Gam)", "Ruler (Pembaris)", "Gam bersifat melekit untuk mencantumkan kertas.", "Glue sticks paper together.", "Stationery"],
+        // 11-15
+        ["💻", "What do you keep pencils and erasers inside?", "Di mana tempat simpan pensel dan pemadam?", "Pencil case (Bekas pensel)", "Clock (Jam)", "Alat tulis kecil disimpan kemas dalam bekas pensel.", "Small stationery goes in a pencil case.", "Stationery"],
+        ["🚪", "We walk into the classroom through the ___.", "Kita masuk ke dalam kelas melalui ___.", "door (pintu)", "desk (meja)", "Pintu dibuka untuk masuk dan keluar bilik.", "We enter through the door.", "Classroom"],
+        ["🪟", "Look outside through the ___ to see trees.", "Lihat pokok di luar melalui ___.", "window (tingkap)", "floor (lantai)", "Tingkap berkaca membolehkan kita melihat ke luar kelas.", "Windows let us see outside.", "Classroom"],
+        ["🕰️", "What tells us the time on the wall?", "Apakah yang menunjukkan waktu pada dinding?", "Clock (Jam)", "Book (Buku)", "Jam mempunyai jarum untuk menunjukkan masa.", "A clock tells us the time.", "Classroom"],
+        ["🗑️", "Where should you throw scrap paper?", "Di manakah sampah kertas patut dibuang?", "Dustbin (Tong sampah)", "Chair (Kerusi)", "Kelas bersih apabila sampah dibuang ke dalam tong sampah.", "Throw rubbish in the dustbin.", "Habits"],
+        // 16-20
+        ["🧍", "The teacher says: '___ up!' (stand)", "Guru berkata: '___!' (berdiri)", "Stand (Berdiri)", "Sit (Duduk)", "Gambar menunjukkan murid berdiri tegak.", "The picture shows standing up.", "Commands"],
+        ["🪑👧", "The teacher says: '___ down, please.'", "Guru berkata: 'Sila ___.'", "Sit (Duduk)", "Jump (Lompat)", "Murid yang berada di kerusi sedang duduk.", "The student on the chair is sitting down.", "Commands"],
+        ["🤫", "In the library or class, please be ___.", "Di dalam kelas atau perpustakaan, sila ___.", "quiet (senyap)", "noisy (bising)", "Simbol jari di bibir bermaksud senyap.", "Finger on lips means be quiet.", "Commands"],
+        ["✋", "When you want to answer, ___ your hand.", "Apabila mahu menjawab soalan, ___ tangan.", "raise (angkat)", "close (tutup)", "Kita mengangkat tangan dengan sopan sebelum bercakap.", "We raise our hand to answer.", "Commands"],
+        ["📖✨", "The opposite of 'close your book' is ___.", "Lawan kepada 'tutup buku' ialah ___.", "open your book (buka buku)", "throw your book (baling buku)", "Lawan kata 'tutup' (close) ialah 'buka' (open).", "The opposite of close is open.", "Commands"],
+        // 21-25
+        ["✏️📦", "The pencil is ___ the box (inside).", "Pensel berada di ___ kotak.", "in (di dalam)", "on (di atas)", "Apabila benda berada di bahagian dalam bekas, kita guna 'in'.", "Inside a container uses 'in'.", "Preposition"],
+        ["🍎🪑", "The apple is ___ the chair (top).", "Epal berada di ___ kerusi.", "on (di atas)", "under (di bawah)", "Benda yang menyentuh permukaan atas guna perkataan 'on'.", "Resting on top uses 'on'.", "Preposition"],
+        ["⚽🪑", "The ball is ___ the table (below).", "Bola berada di ___ meja.", "under (di bawah)", "in (di dalam)", "Apabila benda di bahagian bawah meja, kita guna 'under'.", "Below something uses 'under'.", "Preposition"],
+        ["🔴", "What colour is this classroom apple sticker?", "Apakah warna pelekat epal ini?", "Red (Merah)", "Blue (Biru)", "Bulatan epal ini berwarna merah.", "This circle is red.", "Colors"],
+        ["🟡", "What colour is a yellow pencil?", "Apakah warna pensel kuning?", "Yellow (Kuning)", "Green (Hijau)", "Pensel berwarna seperti matahari iaitu kuning (yellow).", "Sunshine colour is yellow.", "Colors"],
+        // 26-30
+        ["🔵", "What colour is this water bottle?", "Apakah warna botol air biru ini?", "Blue (Biru)", "Pink (Merah jambu)", "Warna seperti langit cerah ialah biru (blue).", "Sky colour is blue.", "Colors"],
+        ["🟢", "What colour is the green board?", "Apakah warna papan hijau?", "Green (Hijau)", "Orange (Jingga)", "Warna seperti daun ialah hijau (green).", "Leaf colour is green.", "Colors"],
+        ["🔤", "'Pencil' starts with the letter ___.", "Perkataan 'Pencil' bermula dengan huruf ___.", "P", "R", "Bunyi /p/ pada awal Pencil ialah huruf P.", "Pencil starts with /p/ → P.", "Phonics"],
+        ["📚", "'Book' starts with the letter ___.", "Perkataan 'Book' bermula dengan huruf ___.", "B", "D", "Bunyi /b/ pada awal Book ialah huruf B.", "Book starts with /b/ → B.", "Phonics"],
+        ["🧑‍🤝‍🧑", "Who sits and learns with you in class?", "Siapakah yang belajar bersama kamu di kelas?", "Classmates (Rakan sekelas)", "Fish (Ikan)", "Murid lain di kelas yang sama ialah rakan sekelas.", "Friends in the same class are classmates.", "People"]
+      ]
+    },
+    {
+      id: 3, title: "Unit 3: Playtime", bm: "Masa Bermain", icon: "🧸",
+      color: "#ec4899", grad: "linear-gradient(135deg,#ec4899,#f43f5e)", bgSoft: "linear-gradient(135deg,#fce7f3,#ffe4e6)",
+      items: [
+        // 1-5
+        ["⚽", "We kick a round ___ on the field.", "Kita menendang ___ bulat di padang.", "ball (bola)", "book (buku)", "Permainan sepak menggunakan bola berbentuk bulat.", "A round toy we kick is a ball.", "Toys"],
+        ["🧸", "A soft cuddly brown toy is a ___.", "Mainan lembut berbulu berwarna coklat ialah ___.", "teddy bear (beruang mainan)", "robot (robot)", "Patung beruang lembut dipanggil teddy bear.", "A soft toy bear is a teddy bear.", "Toys"],
+        ["🪁", "We fly a ___ high in the windy sky.", "Kita menerbangkan ___ tinggi di langit berangin.", "kite (layang-layang)", "car (kereta)", "Mainan yang terbang menggunakan angin ialah layang-layang.", "A kite flies in the wind.", "Toys"],
+        ["🚗", "A small toy with four wheels is a toy ___.", "Mainan kecil beroda empat ialah ___ mainan.", "car (kereta)", "doll (anak patung)", "Kenderaan kecil beroda empat ialah kereta.", "A four-wheeled toy is a car.", "Toys"],
+        ["🤖", "A metal toy that walks and beeps is a ___.", "Mainan logam yang berjalan ialah ___.", "robot (robot)", "ball (bola)", "Mainan elektronik berbentuk manusia ialah robot.", "A metal walking toy is a robot.", "Toys"],
+        // 6-10
+        ["🪆", "A toy shaped like a little person is a ___.", "Mainan berbentuk seperti manusia kecil ialah ___.", "doll (anak patung)", "train (kereta api)", "Mainan yang dipakaikan baju seperti manusia ialah anak patung.", "A toy person is called a doll.", "Toys"],
+        ["🚂", "A long toy moving on a track is a ___.", "Mainan panjang yang bergerak atas landasan ialah ___.", "train (kereta api)", "kite (layang-layang)", "Kereta api bergerak panjang di atas landasan.", "A train runs on tracks.", "Toys"],
+        ["🚲", "We pedal a ___ with two wheels.", "Kita mengayuh ___ yang mempunyai dua roda.", "bicycle (basikal)", "boat (bot)", "Basikal mempunyai dua roda dan kayuh.", "A bicycle has two wheels and pedals.", "Outdoor"],
+        ["🛝", "At the playground, we slide down the ___.", "Di taman permainan, kita meluncur turun di ___.", "slide (gelongsor)", "swing (buaian)", "Gelongsor ialah alat permainan untuk meluncur ke bawah.", "We slide down a slide.", "Playground"],
+        ["🌳⛓️", "We sit and move back and forth on a ___.", "Kita duduk dan berayun di atas ___.", "swing (buaian)", "desk (meja)", "Buaian bergerak ke depan dan belakang.", "A swing moves back and forth.", "Playground"],
+        // 11-15
+        ["🏃", "Moving very quickly with your legs is to ___.", "Bergerak laju menggunakan kaki ialah ___.", "run (berlari)", "sleep (tidur)", "Aksi bergerak pantas dengan kaki ialah berlari.", "Moving fast on feet is running.", "Actions"],
+        ["🦘", "Going up into the air with both feet is to ___.", "Melambung ke udara dengan kedua kaki ialah ___.", "jump (melompat)", "sit (duduk)", "Seperti kanggaru, naik ke udara ialah melompat.", "Going up in the air is jumping.", "Actions"],
+        ["🧗", "Going up a ladder or frame is to ___.", "Naik ke atas tangga atau rangka ialah ___.", "climb (memanjat)", "swim (berenang)", "Memanjat menggunakan tangan dan kaki untuk naik tinggi.", "Using hands and feet to go up is climbing.", "Actions"],
+        ["⚽🦶", "To hit a ball with your foot is to ___.", "Menyentuh bola dengan kaki dengan kuat ialah ___.", "kick (menendang)", "read (membaca)", "Dalam bola sepak, kaki digunakan untuk menendang.", "Hitting a ball with your foot is kicking.", "Actions"],
+        ["⚾🤲", "To stop a moving ball with your hands is to ___.", "Menahan bola dengan tangan ialah ___.", "catch (menangkap)", "throw (membaling)", "Menangkap bermaksud menerima bola menggunakan tangan.", "Grabbing a flying ball is catching.", "Actions"],
+        // 16-20
+        ["6️⃣", "Which word matches the number 6?", "Perkataan manakah bagi nombor 6?", "Six (Enam)", "Ten (Sepuluh)", "Selepas five (5) ialah six (6).", "After five comes six.", "Numbers"],
+        ["7️⃣", "Which word matches the number 7?", "Perkataan manakah bagi nombor 7?", "Seven (Tujuh)", "Six (Enam)", "Nombor 7 dieja S-E-V-E-N.", "Number 7 is spelled Seven.", "Numbers"],
+        ["8️⃣", "Which word matches the number 8?", "Perkataan manakah bagi nombor 8?", "Eight (Lapan)", "Nine (Sembilan)", "Nombor 8 dalam Bahasa Inggeris ialah Eight.", "Number 8 is Eight.", "Numbers"],
+        ["9️⃣", "Which word matches the number 9?", "Perkataan manakah bagi nombor 9?", "Nine (Sembilan)", "Seven (Tujuh)", "Sebelum sepuluh (ten) ialah sembilan (nine).", "Before ten is nine.", "Numbers"],
+        ["🔟", "Which word matches the number 10?", "Perkataan manakah bagi nombor 10?", "Ten (Sepuluh)", "Eight (Lapan)", "Dua tangan mempunyai 10 jari → Ten.", "Two hands have ten fingers.", "Numbers"],
+        // 21-25
+        ["⭕", "A ball and clock are shaped like a ___.", "Bola dan jam berbentuk seperti ___.", "circle (bulatan)", "square (segi empat sama)", "Bentuk bulat tanpa bucu ialah circle.", "A round shape with no corners is a circle.", "Shapes"],
+        ["🟥", "A shape with 4 equal sides is a ___.", "Bentuk 4 sisi sama panjang ialah ___.", "square (segi empat sama)", "triangle (segi tiga)", "Segi empat sama mempunyai 4 sisi yang sama panjang.", "A square has 4 equal sides.", "Shapes"],
+        ["🔺", "A shape with 3 sides and 3 corners is a ___.", "Bentuk 3 sisi dan 3 bucu ialah ___.", "triangle (segi tiga)", "circle (bulatan)", "'Tri' bermaksud tiga sisi → triangle.", "'Tri' means three: a triangle has 3 sides.", "Shapes"],
+        ["⭐", "A shining shape in the sky is a ___.", "Bentuk bercahaya di langit ialah ___.", "star (bintang)", "square (segi empat)", "Bentuk berbucu runcing seperti bintang malam.", "The night sky shape is a star.", "Shapes"],
+        ["🐘 vs 🐜", "An elephant is ___, an ant is small.", "Gajah itu ___, semut itu kecil.", "big (besar)", "tiny (halus)", "Lawan kata bagi 'small' (kecil) ialah 'big' (besar).", "The opposite of small is big.", "Adjectives"],
+        // 26-30
+        ["🐢 vs 🐇", "A rabbit is ___, a tortoise is slow.", "Arnab itu ___, kura-kura itu perlahan.", "fast (pantas/laju)", "slow (perlahan)", "Lawan kata bagi perlahan (slow) ialah pantas (fast).", "The opposite of slow is fast.", "Adjectives"],
+        ["🧩", "We put pieces together to finish a ___.", "Kita cantum kepingan untuk siapkan ___.", "puzzle (suai padan)", "balloon (belon)", "Mainan cantum kepingan gambar ialah puzzle.", "Pieces fit together in a puzzle.", "Toys"],
+        ["🎈", "A light colourful rubber toy filled with air is a ___.", "Mainan getah berisi udara berwarna-warni ialah ___.", "balloon (belon)", "train (kereta api)", "Belon berisi udara sangat ringan dan boleh terapung.", "A balloon is light and filled with air.", "Toys"],
+        ["🤝🧸", "Playing nicely with toys means we ___.", "Bermain mainan bersama kawan bermaksud kita ___.", "share (berkongsi)", "fight (bergaduh)", "Berkongsi mainan menjadikan masa bermain lebih seronok.", "Sharing toys makes playtime happy.", "Values"],
+        ["⏳", "At the slide, we wait for our ___.", "Di gelongsor, kita menunggu ___ kita.", "turn (giliran)", "shoe (kasut)", "Beratur dengan sabar menunggu giliran amat selamat.", "Waiting in line means taking turns.", "Values"]
+      ]
+    },
+    {
+      id: 4, title: "Unit 4: My Fun Day", bm: "Hari Seronok Saya", icon: "🌞",
+      color: "#f59e0b", grad: "linear-gradient(135deg,#f59e0b,#f97316)", bgSoft: "linear-gradient(135deg,#fef3c7,#ffedd5)",
+      items: [
+        // 1-5
+        ["⏰", "The alarm rings. It is time to ___!", "Jam loceng berbunyi. Masa untuk ___!", "wake up (bangun tidur)", "sleep (tidur)", "Jam loceng digunakan pada waktu pagi untuk bangun tidur.", "An alarm clock tells us to wake up.", "Routine"],
+        ["🪥", "Every morning and night, we ___ our teeth.", "Setiap pagi dan malam, kita ___ gigi.", "brush (memberus)", "paint (mengecat)", "Berus gigi digunakan untuk membersihkan gigi.", "We use a toothbrush to brush our teeth.", "Hygiene"],
+        ["🚿", "We take a ___ to keep our body clean.", "Kita ___ supaya badan sentiasa bersih.", "shower (mandi)", "nap (tidur sebentar)", "Air pancuran digunakan untuk mandi.", "We take a shower to get clean.", "Hygiene"],
+        ["🥞", "The first meal in the morning is ___.", "Makanan pertama pada waktu pagi ialah ___.", "breakfast (sarapan)", "dinner (makan malam)", "Makan waktu pagi dipanggil sarapan (breakfast).", "Morning meal is breakfast.", "Meals"],
+        ["🏫", "At 7:30 AM, children go to ___.", "Pada 7:30 pagi, murid pergi ke ___.", "school (sekolah)", "bed (katil)", "Waktu pagi hari persekolahan kita pergi ke sekolah.", "We go to school in the morning.", "Routine"],
+        // 6-10
+        ["🍱", "The meal at noon is called ___.", "Makanan waktu tengah hari dipanggil ___.", "lunch (makan tengah hari)", "breakfast (sarapan)", "Makan sekitar pukul 12–1 tengah hari ialah lunch.", "Midday meal is lunch.", "Meals"],
+        ["🏠", "After school finishes, we go ___.", "Selepas waktu sekolah tamat, kita pulang ke ___.", "home (rumah)", "sleep (tidur)", "Apabila sekolah tamat, murid pulang ke rumah.", "After school we go home.", "Routine"],
+        ["📚✍️", "In the afternoon, I do my ___.", "Pada waktu petang, saya menyiapkan ___.", "homework (kerja rumah)", "bath (mandi)", "Latihan sekolah yang dibuat di rumah ialah homework.", "School work done at home is homework.", "Routine"],
+        ["🍽️", "The evening meal with family is ___.", "Makan bersama keluarga pada waktu malam ialah ___.", "dinner (makan malam)", "lunch (makan tengah hari)", "Makan pada waktu malam bersama keluarga ialah dinner.", "The evening meal is dinner.", "Meals"],
+        ["😴", "At 9:00 PM, children go to ___.", "Pada pukul 9 malam, kanak-kanak pergi ___.", "sleep (tidur)", "run (berlari)", "Waktu malam badan perlukan rehat dan tidur.", "We sleep at night to rest.", "Routine"],
+        // 11-15
+        ["🌅", "When the sun rises, it is ___.", "Apabila matahari terbit, itu waktu ___.", "morning (pagi)", "night (malam)", "Matahari terbit di timur menandakan waktu pagi.", "Sunrise means morning.", "Time"],
+        ["☀️", "When the sun is very high in the sky, it is ___.", "Bila matahari tinggi di langit, itu waktu ___.", "afternoon (tengah hari/petang)", "midnight (tengah malam)", "Matahari tinggi menandakan tengah hari atau petang.", "High sun means afternoon.", "Time"],
+        ["🌇", "When the sun goes down, it is ___.", "Apabila matahari terbenam, itu waktu ___.", "evening (petang/senja)", "morning (pagi)", "Langit jingga matahari terbenam ialah waktu senja.", "Sunset means evening.", "Time"],
+        ["🌌", "When we see stars and moon, it is ___.", "Bila nampak bintang dan bulan, itu waktu ___.", "night (malam)", "afternoon (tengah hari)", "Bintang dan bulan bersinar di waktu malam.", "Moon and stars mean night.", "Time"],
+        ["📅", "The first school day of the week in Malaysia is ___.", "Hari pertama minggu persekolahan ialah ___.", "Monday (Isnin)", "Sunday (Ahad)", "Selepas Ahad ialah hari Isnin (Monday).", "After Sunday comes Monday.", "Days"],
+        // 16-20
+        ["📆", "Which day comes right after Monday?", "Hari manakah selepas hari Isnin?", "Tuesday (Selasa)", "Friday (Jumaat)", "Urutan: Monday, Tuesday, Wednesday.", "Order: Monday → Tuesday.", "Days"],
+        ["📆", "Which day comes right after Tuesday?", "Hari manakah selepas hari Selasa?", "Wednesday (Rabu)", "Thursday (Khamis)", "Urutan: Monday, Tuesday, Wednesday.", "Order: Tuesday → Wednesday.", "Days"],
+        ["📆", "Which day comes right before Friday?", "Hari manakah sebelum hari Jumaat?", "Thursday (Khamis)", "Saturday (Sabtu)", "Hari Khamis diikuti hari Jumaat.", "Thursday comes right before Friday.", "Days"],
+        ["📆", "After Thursday comes ___.", "Selepas hari Khamis ialah hari ___.", "Friday (Jumaat)", "Monday (Isnin)", "Urutan: Thursday → Friday.", "Thursday is followed by Friday.", "Days"],
+        ["🎉", "Which two days are the weekend in many states?", "Dua hari manakah ialah hujung minggu?", "Saturday & Sunday", "Monday & Tuesday", "Sabtu dan Ahad ialah hari rehat hujung minggu.", "Saturday and Sunday are the weekend.", "Days"],
+        // 21-25
+        ["🕖", "7:00 is read as seven ___.", "7:00 disebut sebagai tujuh ___.", "o'clock (tepat)", "days (hari)", "Minit :00 dalam Inggeris disebut o'clock.", "Exact hour (:00) is o'clock.", "Clock"],
+        ["🕛", "12:00 noon is read as twelve ___.", "12:00 tengah hari disebut dua belas ___.", "o'clock (tepat)", "nights (malam)", "Nombor 12:00 ialah twelve o'clock.", "12:00 is twelve o'clock.", "Clock"],
+        ["📺", "At home, I like to ___ cartoons.", "Di rumah, saya suka ___ kartun.", "watch (menonton)", "kick (menendang)", "Kita menggunakan mata untuk menonton televisyen.", "We watch cartoons on TV.", "Activities"],
+        ["📖", "Before sleeping, mum likes to ___ a story.", "Sebelum tidur, ibu suka ___ cerita.", "read (membaca)", "swim (berenang)", "Buku cerita dinikmati dengan cara membaca.", "We read a storybook.", "Activities"],
+        ["🎨", "During free time, I like to ___ pictures.", "Pada masa lapang, saya suka ___ gambar.", "draw (melukis)", "eat (makan)", "Alat lukis digunakan untuk melukis gambar.", "We draw pictures for fun.", "Activities"],
+        // 26-30
+        ["🎵", "I like to ___ to happy music.", "Saya suka ___ muzik yang ceria.", "listen (mendengar)", "wash (mencuci)", "Telinga digunakan untuk mendengar muzik.", "We listen to music with our ears.", "Activities"],
+        ["🧺", "Helping mum fold clothes makes the house ___.", "Menolong ibu melipat baju jadikan rumah ___.", "tidy (kemas)", "messy (bersepah)", "Baju yang dilipat rapi menjadikan rumah kemas.", "Folded clothes keep the house tidy.", "Habits"],
+        ["🧼", "Wash your ___ before eating breakfast.", "Basuh ___ kamu sebelum makan sarapan.", "hands (tangan)", "books (buku)", "Tangan bersih mencegah kuman semasa makan.", "Clean hands keep germs away.", "Hygiene"],
+        ["🛏️", "After waking up, we ___ our bed.", "Selepas bangun tidur, kita ___ katil.", "make (mengemas)", "jump (melompat)", "Mengemas katil dalam Inggeris ialah 'make the bed'.", "Tidying your bed is called 'make the bed'.", "Habits"],
+        ["🌟", "There are ___ days in one week.", "Terdapat ___ hari dalam satu minggu.", "seven (tujuh)", "five (lima)", "Isnin hingga Ahad berjumlah tujuh hari.", "One week has 7 days.", "Days"]
+      ]
+    },
+    {
+      id: 5, title: "Unit 5: Animals Everywhere!", bm: "Haiwan di Mana-mana!", icon: "🦁",
+      color: "#10b981", grad: "linear-gradient(135deg,#10b981,#14b8a6)", bgSoft: "linear-gradient(135deg,#dcfce7,#ccfbf1)",
+      items: [
+        // 1-5
+        ["🐱", "Which pet says 'Meow!'?", "Haiwan peliharaan manakah berbunyi 'Meow!'?", "Cat (Kucing)", "Dog (Anjing)", "Kucing berbunyi 'meow' dan suka bermanja.", "A cat says 'Meow!'.", "Pets"],
+        ["🐶", "Which pet says 'Woof! Woof!'?", "Haiwan peliharaan manakah berbunyi 'Woof!'?", "Dog (Anjing)", "Fish (Ikan)", "Anjing menyalak berbunyi 'woof'.", "A dog barks 'Woof!'.", "Pets"],
+        ["🐟", "Which pet lives in water and swims?", "Haiwan manakah tinggal dalam air dan berenang?", "Fish (Ikan)", "Bird (Burung)", "Ikan bernafas di dalam air menggunakan insang.", "Fish swim and live in water.", "Pets"],
+        ["🐰", "Which cute pet has long ears and hops?", "Haiwan comel bertelinga panjang dan melompat?", "Rabbit (Arnab)", "Turtle (Penyu)", "Arnab mempunyai telinga panjang dan suka lobak.", "Rabbits have long ears and hop.", "Pets"],
+        ["🐦", "Which animal has wings and can fly?", "Haiwan manakah ada sayap dan boleh terbang?", "Bird (Burung)", "Cow (Lembu)", "Sayap membantu burung terbang di langit.", "Birds use wings to fly.", "Animals"],
+        // 6-10
+        ["🐄", "Which farm animal gives us milk and says 'Moo'?", "Haiwan ladang manakah beri susu dan bunyi 'Moo'?", "Cow (Lembu)", "Duck (Itik)", "Lembu menghasilkan susu dan berbunyi 'moo'.", "A cow says 'Moo' and gives milk.", "Farm"],
+        ["🐓", "Which farm animal lays eggs and clucks?", "Haiwan ladang manakah bertelur dan berkokok?", "Chicken (Ayam)", "Sheep (Biri-biri)", "Ayam bertelur untuk kita makan setiap hari.", "Chickens lay eggs on the farm.", "Farm"],
+        ["🦆", "Which animal swims on a pond and says 'Quack'?", "Haiwan manakah berenang di kolam dan bunyi 'Quack'?", "Duck (Itik)", "Horse (Kuda)", "Itik berenang menggunakan kaki berselaput.", "A duck says 'Quack!'.", "Farm"],
+        ["🐑", "Which farm animal has soft white wool?", "Haiwan ladang manakah berbulu putih tebal?", "Sheep (Biri-biri)", "Goat (Kambing)", "Bulu biri-biri digunakan untuk membuat kain panas.", "Sheep give us soft wool.", "Farm"],
+        ["🐎", "Which animal can run fast and people ride it?", "Haiwan manakah berlari laju dan boleh ditunggang?", "Horse (Kuda)", "Frog (Katak)", "Kuda kuat berlari dan ditunggang di ladang.", "People can ride a fast horse.", "Farm"],
+        // 11-15
+        ["🦁", "Which animal is the 'King of the Jungle'?", "Haiwan manakah digelar 'Raja Rimba'?", "Lion (Singa)", "Rabbit (Arnab)", "Singa berbulu lebat sekitar kepala dan mengaum kuat.", "The lion is called King of the Jungle.", "Wild"],
+        ["🐘", "Which big animal has a long trunk?", "Haiwan besar manakah mempunyai belalai panjang?", "Elephant (Gajah)", "Monkey (Monyet)", "Gajah mempunyai belalai panjang untuk menyedut air.", "An elephant has a long trunk.", "Wild"],
+        ["🦒", "Which animal has a very long neck?", "Haiwan manakah mempunyai leher sangat panjang?", "Giraffe (Zirafah)", "Bear (Beruang)", "Zirafah mencapai daun pokok tinggi dengan lehernya.", "A giraffe has a very long neck.", "Wild"],
+        ["🐒", "Which animal climbs trees and loves bananas?", "Haiwan manakah pandai memanjat dan suka pisang?", "Monkey (Monyet)", "Lion (Singa)", "Monyet bergayut di pokok dan gemar makan pisang.", "Monkeys climb trees and eat bananas.", "Wild"],
+        ["🐯", "Which big cat has orange fur and black stripes?", "Haiwan manakah berbulu jingga berbelang hitam?", "Tiger (Harimau)", "Zebra (Kuda belang)", "Harimau Malaysia berwarna jingga dengan belang hitam.", "A tiger has orange fur and black stripes.", "Wild"],
+        // 16-20
+        ["🦓", "Which animal looks like a horse with black and white stripes?", "Haiwan manakah seperti kuda berbelang hitam putih?", "Zebra (Kuda belang)", "Tiger (Harimau)", "Kuda belang mempunyai jalur hitam dan putih.", "A zebra has black and white stripes.", "Wild"],
+        ["🐸", "Which green animal hops and says 'Ribbit'?", "Haiwan hijau manakah melompat dan bunyi 'Ribbit'?", "Frog (Katak)", "Snake (Ular)", "Katak hidup di darat dan air serta melompat jauh.", "A green frog hops near ponds.", "Animals"],
+        ["🐍", "Which long animal has no legs and hisses?", "Haiwan panjang tiada kaki dan berdesir?", "Snake (Ular)", "Cat (Kucing)", "Ular menjalar di atas tanah tanpa kaki.", "A snake slithers with no legs.", "Animals"],
+        ["🐝", "Which yellow-and-black insect makes honey?", "Serangga kuning hitam manakah membuat madu?", "Bee (Lebah)", "Ant (Semut)", "Lebah menghisap nektar bunga menghasilkan madu.", "Bees collect nectar to make honey.", "Insects"],
+        ["🦋", "Which insect has colourful pretty wings?", "Serangga manakah bersayap cantik berwarna-warni?", "Butterfly (Rama-rama)", "Spider (Labah-labah)", "Rama-rama terbang di taman bunga dengan sayap cantik.", "Butterflies have colourful wings.", "Insects"],
+        // 21-25
+        ["🐜", "Which tiny insect works hard in a line?", "Serangga kecil manakah berjalan dalam barisan?", "Ant (Semut)", "Elephant (Gajah)", "Semut sangat kecil tetapi rajin mengangkut makanan.", "Ants are tiny hard-working insects.", "Insects"],
+        ["🐬", "Which smart animal jumps out of the sea?", "Haiwan bijak manakah melompat dari laut?", "Dolphin (Ikan lumba-lumba)", "Giraffe (Zirafah)", "Ikan lumba-lumba tinggal di lautan yang luas.", "Dolphins live and jump in the sea.", "Sea"],
+        ["🐢", "Which animal carries a hard shell on its back?", "Haiwan manakah membawa cengkerang keras di belakang?", "Turtle (Kura-kura/Penyu)", "Bird (Burung)", "Cengkerang keras melindungi badan penyu/kura-kura.", "A turtle has a hard shell.", "Sea"],
+        ["🐻", "Which big furry animal loves honey and fish?", "Haiwan besar berbulu yang suka madu dan ikan?", "Bear (Beruang)", "Duck (Itik)", "Beruang besar berbulu tebal dan gemar makan madu.", "Bears are big, furry and love honey.", "Wild"],
+        ["🐊", "Which reptile lives in rivers with sharp teeth?", "Haiwan reptilia di sungai bergigi tajam?", "Crocodile (Buaya)", "Rabbit (Arnab)", "Buaya mempunyai mulut panjang dan gigi tajam.", "A crocodile has sharp teeth.", "Wild"],
+        // 26-30
+        ["🕷️", "How many legs does a spider have?", "Berapakah bilangan kaki labah-labah?", "Eight (Lapan)", "Four (Empat)", "Labah-labah mempunyai 4 kaki kiri dan 4 kaki kanan = 8.", "A spider has 8 legs.", "Insects"],
+        ["🐦☁️", "Complete: 'A bird can ___.'", "Lengkapkan: 'Burung boleh ___.'", "fly (terbang)", "roar (mengaum)", "Burung menggunakan sayap untuk terbang.", "Birds use wings to fly.", "Actions"],
+        ["🐟💧", "Complete: 'A fish can ___.'", "Lengkapkan: 'Ikan boleh ___.'", "swim (berenang)", "climb (memanjat)", "Sirip dan ekor membantu ikan berenang.", "Fish use fins to swim.", "Actions"],
+        ["🦁📢", "What loud sound does a lion make?", "Apakah bunyi kuat yang dibuat oleh singa?", "Roar (Mengaum)", "Quack (Mengewek)", "Singa mengaum dengan sangat kuat di hutan.", "A lion roars loudly.", "Sounds"],
+        ["❤️🐾", "We must be ___ to all animals.", "Kita mestilah bersikap ___ kepada semua haiwan.", "gentle (lemah lembut)", "mean (kejam)", "Menyayangi haiwan bermakna melayan dengan lembut.", "Always be gentle and kind to animals.", "Values"]
+      ]
+    },
+    {
+      id: 6, title: "Unit 6: Yummy Food Time!", bm: "Masa Makanan Lazat!", icon: "🍕",
+      color: "#ef4444", grad: "linear-gradient(135deg,#ef4444,#f59e0b)", bgSoft: "linear-gradient(135deg,#fee2e2,#fef3c7)",
+      items: [
+        // 1-5
+        ["🍎", "What sweet red fruit keeps us healthy?", "Buah merah manis manakah yang sihat?", "Apple (Epal)", "Banana (Pisang)", "Buah bulat merah rangup ini ialah epal.", "This round red fruit is an apple.", "Fruits"],
+        ["🍌", "Which yellow fruit do monkeys love?", "Buah kuning panjang manakah disukai monyet?", "Banana (Pisang)", "Orange (Oren)", "Pisang berkulit kuning dan senang dikupas.", "Bananas are yellow and easy to peel.", "Fruits"],
+        ["🍊", "Which round fruit is orange and juicy?", "Buah bulat berwarna jingga dan berjus?", "Orange (Oren)", "Grape (Anggur)", "Buah oren kaya dengan vitamin C.", "Oranges are juicy orange fruits.", "Fruits"],
+        ["🍉", "Which big green fruit is red inside?", "Buah besar berkulit hijau, isi merah?", "Watermelon (Tembikai)", "Apple (Epal)", "Tembikai sangat berair dan menyegarkan.", "Watermelon is green outside and red inside.", "Fruits"],
+        ["🍇", "Small purple fruits growing in bunches are ___.", "Buah kecil ungu yang tumbuh bertangkai ialah ___.", "grapes (anggur)", "carrots (lobak)", "Anggur tumbuh berkelompok dalam satu gugusan.", "Grapes grow in purple bunches.", "Fruits"],
+        // 6-10
+        ["🥭", "Which sweet yellow tropical fruit is a Malaysian favourite?", "Buah tropika kuning manis kegemaran ramai?", "Mango (Mangga)", "Potato (Kentang)", "Mangga masak berwarna kuning dan harum manis.", "Ripe mangoes are sweet and yellow.", "Fruits"],
+        ["🥕", "Which orange crunchy vegetable do rabbits eat?", "Sayur jingga rangup yang dimakan arnab?", "Carrot (Lobak merah)", "Milk (Susu)", "Lobak merah baik untuk kesihatan mata.", "Carrots are orange crunchy vegetables.", "Vegetables"],
+        ["🥦", "Which green vegetable looks like a tiny tree?", "Sayur hijau manakah seperti pokok kecil?", "Broccoli (Brokoli)", "Bread (Roti)", "Brokoli berwarna hijau dan penuh khasiat.", "Broccoli looks like a little green tree.", "Vegetables"],
+        ["🍚", "Most Malaysians eat warm white ___ every day.", "Kebanyakan rakyat Malaysia makan ___ putih setiap hari.", "rice (nasi)", "ice cream (aiskrim)", "Nasi lemak dan nasi goreng dibuat daripada nasi.", "Rice is our daily staple food.", "Meals"],
+        ["🍜", "Long slippery food in soup is called ___.", "Makanan panjang dalam sup dipanggil ___.", "noodles (mi/bihun)", "bread (roti)", "Mi sup dimakan panas dengan penyepit atau garpu.", "Noodles are long strands in soup.", "Meals"],
+        // 11-15
+        ["🍞", "We put jam or butter on slices of ___.", "Kita sapu jem atau mentega pada kepingan ___.", "bread (roti)", "fish (ikan)", "Roti bakar sesuai dimakan untuk sarapan.", "Toast and sandwiches use bread.", "Meals"],
+        ["🥚", "Chickens lay white or brown ___.", "Ayam menghasilkan ___ putih atau coklat.", "eggs (telur)", "cakes (kek)", "Telur kaya dengan protein untuk membesar.", "Eggs come from chickens.", "Meals"],
+        ["🐟", "Fresh grilled ___ is good for our brain.", "___ bakar segar baik untuk otak kita.", "fish (ikan)", "candy (gula-gula)", "Ikan ialah makanan berkhasiat tinggi.", "Fish is a healthy meal.", "Meals"],
+        ["🥛", "A white healthy drink from cows is ___.", "Minuman putih berkhasiat daripada lembu ialah ___.", "milk (susu)", "soup (sup)", "Susu menguatkan tulang dan gigi kita.", "Milk keeps bones and teeth strong.", "Drinks"],
+        ["💧", "When you are thirsty, drink clean ___.", "Apabila dahaga, minumlah ___ bersih.", "water (air masak)", "glue (gam)", "Air kosong menghilangkan dahaga tanpa gula.", "Clean water keeps us hydrated.", "Drinks"],
+        // 16-20
+        ["🧃", "Sweet drink made from oranges is orange ___.", "Minuman manis diperbuat daripada buah oren ialah ___.", "juice (jus)", "rice (nasi)", "Air perahan buah dipanggil jus.", "Fruit squeezed into a drink is juice.", "Drinks"],
+        ["🧁", "We eat sweet ___ on a birthday.", "Kita makan ___ manis pada hari jadi.", "cake (kek)", "carrot (lobak)", "Kek hari jadi dihias dengan lilin dan krim.", "Birthday celebrations have sweet cake.", "Snacks"],
+        ["🍦", "Cold sweet frozen treat on a cone is ___.", "Makanan sejuk manis di dalam kon ialah ___.", "ice cream (aiskrim)", "soup (sup)", "Aiskrim sejuk cair jika dibiarkan di luar.", "Ice cream is cold and sweet.", "Snacks"],
+        ["🍯", "How does honey taste?", "Bagaimanakah rasa madu?", "Sweet (Manis)", "Sour (Masam)", "Madu berasa sangat manis.", "Honey tastes sweet.", "Taste"],
+        ["🍋", "How does a lemon taste?", "Bagaimanakah rasa buah lemon?", "Sour (Masam)", "Salty (Masin)", "Lemon membuat muka kita berkerut kerana masam.", "A lemon tastes sour.", "Taste"],
+        // 21-25
+        ["🍟", "Chips with salt taste ___.", "Kentang goreng dengan garam berasa ___.", "salty (masin)", "sweet (manis)", "Garam memberikan rasa masin.", "Salt makes food taste salty.", "Taste"],
+        ["🌶️", "Red chilli peppers taste ___.", "Cili merah berasa ___.", "spicy (pedas)", "cold (sejuk)", "Cili dalam sambal berasa pedas.", "Chilli peppers taste spicy.", "Taste"],
+        ["🥗", "Fruits and vegetables are ___ foods.", "Buah dan sayur ialah makanan ___.", "healthy (sihat)", "bad (tidak baik)", "Sayur dan buah memberi vitamin untuk badan.", "Fruits and veggies are healthy.", "Health"],
+        ["🍬", "Too much candy is ___ for our teeth.", "Terlalu banyak gula-gula ___ untuk gigi.", "not good (tidak baik)", "very healthy (sangat sihat)", "Gula berlebihan boleh merosakkan gigi.", "Too much sugar hurts teeth.", "Health"],
+        ["🥄", "We use a ___ to eat soup or rice.", "Kita guna ___ untuk makan sup atau nasi.", "spoon (sudu)", "pencil (pensel)", "Sudu melengkung untuk mencedok sup dan nasi.", "A spoon scoops soup and rice.", "Utensils"],
+        // 26-30
+        ["🍴", "We use a ___ to pick up noodles or fruit.", "Kita guna ___ untuk mencucuk buah atau mi.", "fork (garpu)", "ruler (pembaris)", "Garpu mempunyai hujung bergigi untuk makanan.", "A fork picks up pieces of food.", "Utensils"],
+        ["🥣", "We put hot soup inside a ___.", "Kita letak sup panas di dalam ___.", "bowl (mangkuk)", "plate (pinggan leper)", "Mangkuk dalam supaya sup tidak tumpah.", "Soup goes inside a bowl.", "Utensils"],
+        ["🍽️", "We put rice and chicken on a flat ___.", "Kita letak nasi dan ayam di atas ___.", "plate (pinggan)", "cup (cawan)", "Pinggan leper sesuai untuk hidangan nasi.", "Meals are served on a plate.", "Utensils"],
+        ["😋", "'The food tastes ___!' (very nice)", "'Makanan ini rasa ___!' (sedap sekali)", "yummy (lazat)", "angry (marah)", "Muka menjilat bibir menandakan makanan lazat.", "Yummy means delicious!", "Feelings"],
+        ["🙋‍♀️🍎", "Polite way to ask: '___ I have an apple, please?'", "Cara sopan meminta: '___ saya dapatkan epal?'", "May (Bolehkah)", "Throw (Baling)", "Mulakan permintaan sopan dengan 'May I have...'.", "Use 'May I have..., please?' to ask politely.", "Polite"]
+      ]
+    },
+    {
+      id: 7, title: "Unit 7: My Body", bm: "Anggota Badan Saya", icon: "🖐️",
+      color: "#8b5cf6", grad: "linear-gradient(135deg,#8b5cf6,#ec4899)", bgSoft: "linear-gradient(135deg,#ede9fe,#fce7f3)",
+      items: [
+        // 1-5
+        ["👀", "I see the rainbow with my ___.", "Saya melihat pelangi dengan ___.", "eyes (mata)", "ears (telinga)", "Mata ialah deria penglihatan.", "Eyes help us see.", "Senses"],
+        ["👂", "I hear music with my ___.", "Saya mendengar muzik dengan ___.", "ears (telinga)", "nose (hidung)", "Telinga ialah deria pendengaran.", "Ears help us hear sounds.", "Senses"],
+        ["👃", "I smell a flower with my ___.", "Saya menghidu bunga dengan ___.", "nose (hidung)", "mouth (mulut)", "Hidung digunakan untuk menghidu bau.", "The nose helps us smell.", "Senses"],
+        ["👅", "I taste sweet cake with my ___.", "Saya merasa kek manis dengan ___.", "tongue (lidah)", "hair (rambut)", "Lidah di dalam mulut mengesan rasa.", "The tongue helps us taste.", "Senses"],
+        ["🖐️", "I touch and feel soft toys with my ___.", "Saya menyentuh mainan lembut dengan ___.", "hands (tangan)", "feet (kaki)", "Tangan dan kulit mengesan sentuhan.", "Hands help us touch and feel.", "Senses"],
+        // 6-10
+        ["🧠", "Where are your eyes, nose and mouth?", "Di manakah letaknya mata, hidung dan mulut?", "On my face (Di muka)", "On my foot (Di kaki)", "Semua bahagian itu terletak di wajah/muka.", "Eyes, nose and mouth are on the face.", "Head"],
+        ["💇", "Soft strands growing on top of our head are ___.", "Helai lembut yang tumbuh di atas kepala ialah ___.", "hair (rambut)", "fingers (jari)", "Rambut melindungi bahagian atas kepala.", "Hair grows on our head.", "Head"],
+        ["👄", "We talk, sing and eat using our ___.", "Kita bercakap, menyanyi dan makan guna ___.", "mouth (mulut)", "knee (lutut)", "Mulut digunakan untuk bertutur dan makan.", "We talk and eat with our mouth.", "Head"],
+        ["🦷", "We chew food with our white ___.", "Kita mengunyah makanan dengan ___ putih.", "teeth (gigi)", "ears (telinga)", "Gigi yang kuat mengunyah makanan hingga lumat.", "Teeth chew food in our mouth.", "Head"],
+        ["👏", "Put both hands together to make a sound: ___!", "Tepukkan kedua tangan untuk hasilkan bunyi: ___!", "Clap (Tepuk)", "Stamp (Hentak)", "Tepuk tangan dalam Inggeris ialah 'clap your hands'.", "Clap means hit both hands together.", "Actions"],
+        // 11-15
+        ["🖐️🔢", "How many fingers are on ONE hand?", "Berapa jari pada SATU tangan?", "Five (Lima)", "Ten (Sepuluh)", "Satu tangan mempunyai 5 jari.", "There are 5 fingers on one hand.", "Numbers"],
+        ["👐🔢", "How many fingers are on TWO hands?", "Berapa jari pada DUA tangan?", "Ten (Sepuluh)", "Eight (Lapan)", "5 + 5 = 10 jari.", "Two hands have 10 fingers.", "Numbers"],
+        ["💪", "The part between shoulder and hand is the ___.", "Bahagian antara bahu dan tangan ialah ___.", "arm (lengan)", "leg (kaki)", "Lengan membantu kita mengangkat barang.", "Arms connect shoulders to hands.", "Body"],
+        ["🦵", "We walk and run using our two ___.", "Kita berjalan dan berlari menggunakan dua ___.", "legs (kaki)", "arms (lengan)", "Kaki menampung berat badan dan berlari.", "Legs help us walk and run.", "Body"],
+        ["🦶", "One is 'foot'. Two together are ___.", "Satu dipanggil 'foot'. Dua dipanggil ___.", "feet (kaki - jamak)", "foots (salah)", "Bentuk jamak khas bagi foot ialah feet.", "Plural of foot is feet.", "Grammar"],
+        // 16-20
+        ["🦷✨", "One is 'tooth'. Many are ___.", "Satu dipanggil 'tooth'. Banyak dipanggil ___.", "teeth (gigi - jamak)", "tooths (salah)", "Bentuk jamak khas bagi tooth ialah teeth.", "Plural of tooth is teeth.", "Grammar"],
+        ["👣", "The tiny fingers on your feet are ___.", "Jari-jari kecil pada kaki dipanggil ___.", "toes (jari kaki)", "eyes (mata)", "Jari tangan = fingers, jari kaki = toes.", "Toes are on your feet.", "Body"],
+        ["🤷", "The part right below your head is the ___.", "Bahagian tepat di bawah kepala ialah ___.", "neck (leher)", "foot (kaki)", "Leher menyambungkan kepala ke badan.", "The neck connects head and body.", "Body"],
+        ["🧍‍♂️", "The middle part where food goes is the ___.", "Bahagian tengah tempat makanan diproses ialah ___.", "tummy / stomach (perut)", "ear (telinga)", "Makanan yang dimakan masuk ke dalam perut.", "Food goes into the tummy.", "Body"],
+        ["🦵🔄", "The part in the middle of your leg that bends is the ___.", "Bahagian tengah kaki yang boleh membengkok ialah ___.", "knee (lutut)", "nose (hidung)", "Lutut membolehkan kaki dibengkokkan semasa duduk.", "Your knee bends in the middle of your leg.", "Body"],
+        // 21-25
+        ["🤚", "We wave goodbye with our ___.", "Kita melambai selamat tinggal dengan ___.", "hand (tangan)", "knee (lutut)", "Tangan digerakkan kiri kanan untuk melambai.", "We wave with our hand.", "Actions"],
+        ["🥾", "To hit the floor loudly with your foot is to ___.", "Menghentak kaki kuat ke lantai ialah ___.", "stamp (hentak)", "blink (kelip)", "Lagu popular: 'If you're happy, stamp your feet!'.", "Stamp means stomp your foot down.", "Actions"],
+        ["😉", "Opening and closing your eyes quickly is to ___.", "Membuka dan menutup mata laju ialah ___.", "blink (berkelip)", "nod (mengangguk)", "Mata berkelip supaya tidak kering.", "Blinking cleans and wets your eyes.", "Actions"],
+        ["🙂↕️", "Moving your head up and down means ___.", "Menggerakkan kepala atas dan bawah ialah ___.", "nod (mengangguk)", "clap (bertepuk)", "Mengangguk biasanya bermaksud 'ya' atau setuju.", "Nodding means yes!", "Actions"],
+        ["⬅️", "The arrow ⬅️ points to the ___.", "Anak panah ⬅️ menunjuk ke arah ___.", "left (kiri)", "right (kanan)", "Arah anak panah ke sebelah kiri.", "The arrow points left.", "Direction"],
+        // 26-30
+        ["➡️", "The arrow ➡️ points to the ___.", "Anak panah ➡️ menunjuk ke arah ___.", "right (kanan)", "left (kiri)", "Arah anak panah ke sebelah kanan.", "The arrow points right.", "Direction"],
+        ["🧴🧼", "We keep our body clean with water and ___.", "Kita bersihkan badan guna air dan ___.", "soap (sabun)", "sand (pasir)", "Sabun membunuh kuman di badan dan tangan.", "Soap washes away dirt and germs.", "Hygiene"],
+        ["🪥🌙", "Brush your teeth ___ times a day.", "Berus gigi ___ kali sehari.", "two (dua - pagi & malam)", "zero (kosong)", "Pagi selepas bangun dan malam sebelum tidur = 2 kali.", "Brush morning and night (2 times).", "Hygiene"],
+        ["💇‍♀️🧴", "We wash our hair with ___.", "Kita mencuci rambut menggunakan ___.", "shampoo (syampu)", "juice (jus)", "Syampu membersihkan kulit kepala dan rambut.", "Shampoo cleans our hair.", "Hygiene"],
+        ["🏃‍♀️🍎", "Exercise and healthy food make my body ___.", "Bersenam dan makan sihat menjadikan badan ___.", "strong (kuat & sihat)", "weak (lemah)", "Gaya hidup sihat membina badan cergas dan kuat.", "Exercise makes our body strong.", "Health"]
+      ]
+    },
+    {
+      id: 8, title: "Unit 8: Dress Up Time!", bm: "Masa Berhias & Berpakaian!", icon: "👗",
+      color: "#d946ef", grad: "linear-gradient(135deg,#d946ef,#6366f1)", bgSoft: "linear-gradient(135deg,#fae8ff,#e0e7ff)",
+      items: [
+        // 1-5
+        ["👕", "A casual top with short sleeves is a ___.", "Baju santai berlengan pendek ialah ___.", "T-shirt (Baju-T)", "shoe (kasut)", "Baju-T dipakai setiap hari untuk bermain.", "A casual short-sleeve top is a T-shirt.", "Clothes"],
+        ["👖", "Long leg clothing often blue is ___.", "Seluar panjang biasa berwarna biru ialah ___.", "jeans / trousers (seluar panjang)", "hat (topi)", "Seluar panjang menutupi kedua-dua belah kaki.", "Trousers/jeans cover both legs.", "Clothes"],
+        ["🩳", "Short leg clothing for hot days is ___.", "Seluar pendek untuk cuaca panas ialah ___.", "shorts (seluar pendek)", "scarf (skaf)", "Seluar pendek selesa dipakai ketika cuaca panas.", "Shorts are short pants for warm days.", "Clothes"],
+        ["👗", "A one-piece outfit worn by girls is a ___.", "Pakaian sehelai dipakai kanak-kanak perempuan ialah ___.", "dress (gaun)", "sock (stokin)", "Gaun ialah pakaian seragam labuh sehelai.", "A dress is a one-piece outfit.", "Clothes"],
+        ["🧥", "When it is very cold, we wear a ___.", "Bila cuaca sangat sejuk, kita pakai ___.", "jacket / coat (jaket)", "swimsuit (baju renang)", "Jaket tebal memanaskan badan.", "A jacket keeps us warm in cold weather.", "Clothes"],
+        // 6-10
+        ["🧦", "We wear ___ inside our shoes.", "Kita memakai ___ di dalam kasut.", "socks (stokin)", "gloves (sarung tangan)", "Stokin lembut melindungi kaki di dalam kasut.", "Socks go on feet inside shoes.", "Footwear"],
+        ["👟", "We wear ___ on our feet to run and play.", "Kita pakai ___ di kaki untuk berlari.", "shoes (kasut)", "caps (topi)", "Kasut sukan melindungi tapak kaki semasa berlari.", "Shoes protect our feet.", "Footwear"],
+        ["🧢", "On a sunny day, wear a ___ on your head.", "Pada hari panas terik, pakai ___ di kepala.", "cap (topi)", "belt (tali pinggang)", "Topi melindungi muka daripada silau matahari.", "A cap shades our face from the sun.", "Accessories"],
+        ["👓", "Some people wear ___ to see clearly.", "Sesetengah orang memakai ___ supaya jelas melihat.", "glasses (cermin mata)", "sandals (selipar)", "Cermin mata diletakkan di hadapan mata.", "Glasses help people see better.", "Accessories"],
+        ["🕶️", "At the bright beach, we wear ___.", "Di pantai yang silau, kita pakai ___.", "sunglasses (cermin mata hitam)", "scarf (skaf)", "Cermin mata hitam melindungi mata daripada silau.", "Sunglasses protect eyes from bright sun.", "Accessories"],
+        // 11-15
+        ["☂️", "When it rains, hold an ___ so you stay dry.", "Bila hujan, pegang ___ supaya tidak basah.", "umbrella (payung)", "hat (topi biasa)", "Payung besar menghalang titisan hujan.", "An umbrella keeps you dry in rain.", "Weather"],
+        ["🌧️🧥", "A waterproof coat for rainy days is a ___.", "Baju kalis air waktu hujan ialah ___.", "raincoat (baju hujan)", "pyjamas (baju tidur)", "Baju hujan menghalang air daripada membasahi baju.", "A raincoat stops rain from wetting clothes.", "Weather"],
+        ["😴👕", "Soft clothes we wear to sleep are ___.", "Pakaian lembut waktu tidur ialah ___.", "pyjamas (baju tidur)", "school uniform (uniform)", "Baju tidur selesa dan longgar dipakai malam.", "We wear pyjamas to sleep.", "Clothes"],
+        ["🧣", "A warm cloth around the neck is a ___.", "Kain pemanas di keliling leher ialah ___.", "scarf (skaf)", "belt (tali pinggang)", "Skaf memanaskan leher semasa cuaca sejuk.", "A scarf keeps our neck warm.", "Accessories"],
+        ["🧤", "On cold days, keep fingers warm with ___.", "Waktu sejuk, panaskan jari dengan ___.", "gloves (sarung tangan)", "socks (stokin)", "Sarung tangan dipakai di tangan.", "Gloves keep hands and fingers warm.", "Accessories"],
+        // 16-20
+        ["👜", "We hold up loose trousers with a ___.", "Kita mengetatkan seluar longgar dengan ___.", "belt (tali pinggang)", "ring (cincin)", "Tali pinggang dipasang di sekeliling pinggang.", "A belt holds up trousers.", "Accessories"],
+        ["🇲🇾👗", "Traditional Malaysian dress worn by girls/women:", "Pakaian tradisional wanita/gadis di Malaysia:", "Baju Kurung", "Raincoat (Baju hujan)", "Baju Kurung ialah pakaian tradisi Melayu di Malaysia.", "Baju Kurung is a Malaysian traditional outfit.", "Culture"],
+        ["🇲🇾🧢", "Traditional black velvet hat worn by Malay boys:", "Penutup kepala baldu hitam budak lelaki Melayu:", "Songkok", "Helmet (Topi keledar)", "Songkok dipakai bersama Baju Melayu.", "A songkok is worn with Baju Melayu.", "Culture"],
+        ["🎀", "A pretty ribbon tied on hair is a ___.", "Riben cantik yang diikat pada rambut ialah ___.", "bow / ribbon (riben)", "boot (but)", "Riben menghiasi rambut atau gaun.", "A bow decorates hair or clothes.", "Accessories"],
+        ["🔘", "Small round parts that close a shirt are ___.", "Benda bulat kecil untuk mengancing baju ialah ___.", "buttons (butang)", "wheels (roda)", "Butang dimasukkan ke dalam lubang baju.", "Buttons fasten a shirt closed.", "Parts"],
+        // 21-25
+        ["🤐", "A jacket opens and closes with a ___.", "Jaket dibuka dan ditutup menggunakan ___.", "zip (zip)", "shoe (kasut)", "Zip ditarik ke atas untuk menutup jaket.", "A zip pulls jackets closed.", "Parts"],
+        ["👖📦", "Where can you keep a tissue in your trousers?", "Di mana tempat simpan tisu dalam seluar?", "Pocket (Poket)", "Sleeve (Lengan baju)", "Poket ialah bahagian kecil pada seluar/baju.", "A pocket holds small items.", "Parts"],
+        ["👕✨", "After playing in mud, clothes are ___.", "Selepas bermain lumpur, baju menjadi ___.", "dirty (kotor)", "clean (bersih)", "Lumpur mengotorkan pakaian.", "Mud makes clothes dirty.", "Condition"],
+        ["🧺💧", "Mum washes dirty clothes to make them ___.", "Ibu membasuh baju kotor supaya ___.", "clean (bersih)", "wet (basah selamanya)", "Basuh dengan sabun menjadikan baju bersih wangi.", "Washing makes clothes clean.", "Condition"],
+        ["☀️👕", "Hot sunny weather! Put ___ your cap.", "Cuaca panas! ___ topi kamu.", "on (pakai)", "off (tanggal)", "'Put on' bermaksud memakai pakaian.", "'Put on' means wear clothing.", "Phrases"],
+        // 26-30
+        ["🏠👟", "Inside the house, take ___ your shoes.", "Di dalam rumah, ___ kasut kamu.", "off (tanggal)", "on (pakai)", "'Take off' bermaksud menanggalkan kasut.", "'Take off' means remove shoes.", "Phrases"],
+        ["👗🎨", "A skirt is worn around the ___.", "Skirt dipakai bermula di bahagian ___.", "waist (pinggang)", "head (kepala)", "Skirt diikat pada bahagian pinggang.", "A skirt is worn at the waist.", "Clothes"],
+        ["📏👕", "This shirt is too ___ for a baby.", "Baju ayah ini terlalu ___ untuk bayi.", "big (besar)", "tiny (halus)", "Baju orang dewasa besar untuk seorang bayi.", "Adult shirts are too big for babies.", "Adjectives"],
+        ["🩴", "Open footwear we wear to the beach is ___.", "Alas kaki terbuka untuk ke pantai ialah ___.", "sandals / flip-flops (selipar)", "boots (but)", "Selipar mudah dibersihkan daripada pasir.", "Flip-flops are easy for the beach.", "Footwear"],
+        ["🏫👔", "Every student wears a neat school ___.", "Setiap murid memakai ___ sekolah yang kemas.", "uniform (pakaian seragam)", "swimsuit (baju renang)", "Pakaian seragam sekolah dipakai kemas setiap hari.", "Students wear a school uniform.", "Clothes"]
+      ]
+    },
+    {
+      id: 9, title: "Unit 9: Stay Safe Stay Happy", bm: "Kekal Selamat & Gembira", icon: "🚦",
+      color: "#14b8a6", grad: "linear-gradient(135deg,#0d9488,#0284c7)", bgSoft: "linear-gradient(135deg,#ccfbf1,#e0f2fe)",
+      items: [
+        // 1-5
+        ["🔴", "On a traffic light, RED means ___.", "Pada lampu isyarat, MERAH bermaksud ___.", "Stop (Berhenti)", "Go (Jalan)", "Lampu merah mengarahkan semua berhenti.", "Red traffic light means Stop.", "Road Safety"],
+        ["🟡", "On a traffic light, YELLOW means ___.", "Pada lampu isyarat, KUNING bermaksud ___.", "Slow down / Wait (Bersedia)", "Run fast (Lari laju)", "Lampu kuning bermaksud bersedia untuk berhenti.", "Yellow means slow down and wait.", "Road Safety"],
+        ["🟢", "On a traffic light, GREEN means ___.", "Pada lampu isyarat, HIJAU bermaksud ___.", "Go (Jalan)", "Stop (Berhenti)", "Lampu hijau menandakan selamat untuk bergerak.", "Green light means Go.", "Road Safety"],
+        ["🦓", "Where is the safest place to cross the road?", "Di manakah tempat paling selamat melintas jalan?", "Zebra crossing (Lintasan belang)", "Middle of traffic (Tengah sesak)", "Lintasan belang putih hitam ialah zon khas melintas.", "Cross safely at a zebra crossing.", "Road Safety"],
+        ["👀↔️", "Before crossing a road, look ___ and right.", "Sebelum melintas jalan, pandang ___ dan kanan.", "left (kiri)", "up (atas)", "Sentiasa periksa trafik dari kiri, kanan, kiri lagi.", "Look left, right, then left again.", "Road Safety"],
+        // 6-10
+        ["🪖🚲", "When riding a bicycle, always wear a ___.", "Semasa menunggang basikal, sentiasa pakai ___.", "helmet (topi keledar)", "cap (topi kain)", "Topi keledar melindungi kepala jika terjatuh.", "A helmet protects your head.", "Safety Gear"],
+        ["🚗🔒", "Inside a car, fasten your ___.", "Di dalam kereta, pasangkan ___.", "seatbelt (tali pinggang keledar)", "scarf (skaf)", "Tali pinggang keledar memastikan kita selamat di kerusi.", "Wear a seatbelt inside a car.", "Safety Gear"],
+        ["🚶‍♂️🚫", "Never ___ across a busy road.", "Jangan sekali-kali ___ melintas jalan sibuk.", "run (berlari)", "look (melihat)", "Berlari di jalan sangat berbahaya kerana risiko kereta.", "Walk carefully, never run on roads.", "Road Safety"],
+        ["🤝", "Young children should ___ an adult's hand on roads.", "Kanak-kanak patut ___ tangan orang dewasa di jalan.", "hold (pegang)", "push (tolak)", "Memegang tangan ibu bapa mengelak bahaya.", "Hold an adult's hand near traffic.", "Road Safety"],
+        ["🔥", "A hot stove can burn you. Do NOT ___ it!", "Dapur panas boleh melecurkan. JANGAN ___!", "touch (sentuh)", "look (pandang)", "Benda panas berbahaya jika disentuh dengan tangan.", "Never touch a hot stove or iron.", "Home Safety"],
+        // 11-15
+        ["🔪", "Knives and sharp scissors are ___ toys.", "Pisau dan gunting tajam ialah ___ mainan.", "NOT (BUKAN)", "great (hebat)", "Alat tajam boleh melukakan jari jika dibuat mainan.", "Sharp tools are NOT toys.", "Home Safety"],
+        ["⚡🔌", "Never put fingers inside an electric ___.", "Jangan masukkan jari ke dalam ___ elektrik.", "socket (soket/suis)", "book (buku)", "Soket elektrik boleh menyebabkan kejutan elektrik bahaya.", "Never touch electric sockets.", "Home Safety"],
+        ["💦⚠️", "A wet floor is slippery! Walk ___.", "Lantai basah itu licin! Berjalanlah dengan ___.", "slowly (perlahan/hati-hati)", "fast (laju)", "Berjalan perlahan mengelak daripada tergelincir.", "Walk slowly on wet floors.", "Home Safety"],
+        ["💊", "Medicine should only be given by ___.", "Ubat hanya boleh diberikan oleh ___.", "parents / doctor (ibu bapa/doktor)", "friends (kawan)", "Jangan ambil ubat sendiri tanpa kebenaran dewasa.", "Only adults or doctors give medicine.", "Home Safety"],
+        ["🏊‍♂️🦺", "Near a pool or river, wear a ___.", "Dekat kolam atau sungai, pakai ___.", "life jacket (jaket keselamatan)", "pyjamas (baju tidur)", "Jaket keselamatan membantu badan terapung di air.", "A life jacket keeps you floating safely.", "Water Safety"],
+        // 16-20
+        ["🏊‍♀️👨‍👩‍👧", "Never swim ___ without an adult watching.", "Jangan berenang ___ tanpa pengawasan dewasa.", "alone (bersendirian)", "safely (dengan selamat)", "Sentiasa ditemani orang dewasa ketika di kolam air.", "Always swim with an adult nearby.", "Water Safety"],
+        ["🚫🍬", "If a stranger offers sweets, say ___!", "Jika orang tidak dikenali beri gula-gula, kata ___!", "NO! (TIDAK!)", "YES! (YA!)", "Jangan terima makanan atau ikut orang asing.", "Say NO and walk away from strangers.", "Stranger Safety"],
+        ["🏃‍♀️🏠", "If you feel unsafe, go to a trusted ___.", "Jika rasa tidak selamat, pergi kepada ___ dipercayai.", "adult (orang dewasa)", "stranger (orang asing)", "Guru, ibu bapa atau polis boleh melindungi kita.", "Tell a trusted adult like a teacher or parent.", "Stranger Safety"],
+        ["📞", "Emergency number in Malaysia for help is ___.", "Nombor kecemasan di Malaysia ialah ___.", "999", "123", "999 ialah nombor rasmi polis, bomba dan ambulans.", "Dial 999 for real emergencies in Malaysia.", "Emergency"],
+        ["👮", "Who helps keep our streets safe?", "Siapakah yang menjaga keselamatan jalan & awam?", "Police officer (Polis)", "Clown (Badut)", "Polis mengawal keselamatan dan membantu orang ramai.", "Police officers keep us safe.", "Helpers"],
+        // 21-25
+        ["🚒", "Who puts out fires and rescues people?", "Siapakah memadam kebakaran dan menyelamat?", "Firefighter (Ahli bomba)", "Baker (Tukang roti)", "Ahli bomba memadam api dengan air dan hos.", "Firefighters put out fires.", "Helpers"],
+        ["🚑", "If someone is hurt badly, call an ___.", "Jika ada yang cedera parah, panggil ___.", "ambulance (ambulans)", "bicycle (basikal)", "Ambulans membawa pesakit segera ke hospital.", "An ambulance takes hurt people to hospital.", "Emergency"],
+        ["🩹", "A small cut on the finger needs a ___.", "Luka kecil pada jari perlukan ___.", "plaster (plaster luka)", "sticker (pelekat mainan)", "Plaster menutup luka supaya tidak terkena kuman.", "Put a plaster on small cuts.", "First Aid"],
+        ["🏫🚶", "In the school corridor, we should ___.", "Di koridor sekolah, kita hendaklah ___.", "walk (berjalan)", "run (berlari)", "Berjalan elak terlanggar kawan di koridor.", "Walk quietly in corridors to stay safe.", "School Safety"],
+        ["🛝⚠️", "Do NOT ___ friends on the playground slide.", "Jangan ___ kawan di gelongsor taman permainan.", "push (menolak)", "help (menolong)", "Menolak di tempat tinggi boleh menyebabkan jatuh cedera.", "Never push others on slides.", "School Safety"],
+        // 26-30
+        ["🚌💺", "While on the school bus, stay ___.", "Semasa di dalam bas sekolah, duduk ___.", "seated (duduk diam)", "standing (berdiri)", "Duduk di kerusi elak terjatuh bila bas berhenti.", "Stay seated on the school bus.", "Road Safety"],
+        ["☀️💧", "Play under shade and drink water to avoid ___.", "Bermain tempat teduh dan minum air supaya kekal ___.", "safe and cool (selamat & sejuk)", "sick (sakit)", "Cuaca terlalu panas perlukan air yang cukup.", "Shade and water keep us safe from heat.", "Health"],
+        ["🐕⚠️", "Stay away from an angry dog so you stay ___.", "Jauhi anjing yang garang supaya kamu ___.", "safe (selamat)", "hurt (tercedera)", "Jangan ganggu haiwan liar atau yang sedang marah.", "Leave angry animals alone to stay safe.", "Safety"],
+        ["😌", "When we follow safety rules, we feel ___.", "Bila kita patuh peraturan keselamatan, kita rasa ___.", "happy and safe (gembira & selamat)", "scared (takut)", "Peraturan keselamatan dibuat untuk kebaikan kita.", "Safety rules help us stay happy.", "Feelings"],
+        ["⭐", "Safety first! Always be ___.", "Utamakan keselamatan! Sentiasa ___.", "careful (berhati-hati)", "careless (cuai)", "Berhati-hati mengelakkan kemalangan.", "Being careful prevents accidents.", "Values"]
+      ]
+    },
+    {
+      id: 10, title: "Unit 10: Love Our Beach", bm: "Sayangi Pantai Kita", icon: "🏖️",
+      color: "#0284c7", grad: "linear-gradient(135deg,#0284c7,#10b981)", bgSoft: "linear-gradient(135deg,#e0f2fe,#dcfce7)",
+      items: [
+        // 1-5
+        ["🏖️", "Golden soft ground beside the sea is called ___.", "Tanah lembut kuning di tepi laut ialah ___.", "sand (pasir)", "grass (rumput)", "Pantai dipenuhi pasir halus berwarna keemasan.", "Beaches are covered in soft sand.", "Nature"],
+        ["🌊", "Moving blue water at the beach is called ___.", "Air laut biru yang bergerak naik turun ialah ___.", "waves (ombak)", "clouds (awan)", "Ombak laut bergerak ke tepian pantai.", "Waves roll onto the beach.", "Nature"],
+        ["🐚", "Pretty hard covers found on sand are ___.", "Kulit keras cantik di atas pasir ialah ___.", "shells (cangkerang/siput)", "leaves (daun)", "Cangkerang siput pelbagai bentuk boleh ditemui di pantai.", "We can find pretty shells on the sand.", "Nature"],
+        ["🦀", "Which red animal walks sideways on the beach?", "Haiwan merah manakah berjalan mengiring di pantai?", "Crab (Ketam)", "Bird (Burung)", "Ketam mempunyai penyepit dan berjalan ke tepi.", "Crabs walk sideways on the beach.", "Sea Life"],
+        ["⭐🐟", "A sea animal shaped like a star is a ___.", "Haiwan laut berbentuk bintang ialah ___.", "starfish (tapak sulaiman)", "jellyfish (obor-obor)", "Tapak sulaiman mempunyai lima lengan seperti bintang.", "A starfish looks like a star.", "Sea Life"],
+        // 6-10
+        ["🌴", "Tall trees near the beach giving shade are ___.", "Pokok tinggi berdaun panjang di pantai ialah ___.", "coconut / palm trees (pokok kelapa)", "rose bushes (pokok bunga ros)", "Pokok kelapa banyak tumbuh di tepi pantai tropika.", "Coconut palm trees grow beside beaches.", "Nature"],
+        ["🏰🏖️", "Children build a ___ using sand and a bucket.", "Kanak-kanak membina ___ guna pasir dan baldi.", "sandcastle (istana pasir)", "snowmen (orang salji)", "Aktiviti paling seronok di pantai ialah membina istana pasir.", "Kids love building sandcastles.", "Activities"],
+        ["🪣", "We carry sand and sea water in a ___.", "Kita mengisi pasir dan air laut di dalam ___.", "bucket (baldi)", "hat (topi)", "Baldi dan penyodok digunakan untuk bermain pasir.", "A bucket holds sand and water.", "Beach Gear"],
+        ["🏖️🥄", "We dig sand using a toy ___.", "Kita menggali pasir menggunakan ___ mainan.", "spade (penyodok pasir)", "pencil (pensel)", "Penyodok kecil memudahkan kita korek pasir.", "Use a spade to dig sand.", "Beach Gear"],
+        ["🧺🍉", "Eating snacks on a mat at the beach is a ___.", "Makan bersama atas tikar di pantai ialah ___.", "picnic (berkelah)", "homework (kerja rumah)", "Berkelah bersama keluarga di pantai sangat menyeronokkan.", "Eating on a mat outside is a picnic.", "Activities"],
+        // 11-15
+        ["🧴☀️", "Put on ___ to protect skin from sunburn.", "Sapu ___ untuk melindungi kulit daripada terbakar.", "sunscreen (krim pelindung matahari)", "paint (cat)", "Krim matahari menghalang sinaran UV panas.", "Sunscreen protects our skin from sun.", "Sun Safety"],
+        ["👒", "A wide sun ___ shades your face and neck.", "___ lebar meneduhkan muka dan leher.", "hat (topi pantai)", "sock (stokin)", "Topi lebar melindungi kepala daripada panas terik.", "A sun hat keeps your face cool.", "Sun Safety"],
+        ["🏖️🧻", "After swimming, dry your body with a ___.", "Selepas mandi laut, lap badan dengan ___.", "towel (tuala)", "paper (kertas)", "Tuala menyerap air pada badan yang basah.", "A towel dries our wet body.", "Beach Gear"],
+        ["🏖️☂️", "Sit under a big beach ___ for cool shade.", "Duduk di bawah ___ pantai besar untuk berteduh.", "umbrella (payung pantai)", "chair (kerusi)", "Payung besar memberikan tempat teduh di pasir.", "A beach umbrella gives shade.", "Beach Gear"],
+        ["🚤", "A small boat that moves on the sea is a ___.", "Kenderaan kecil di atas air laut ialah ___.", "boat (bot)", "car (kereta)", "Bot belayar di atas permukaan laut.", "A boat floats and moves on water.", "Sea"],
+        // 16-20
+        ["🐢🏖️", "Sea ___ lay eggs in the sand at night.", "___ laut bertelur di dalam pasir pada waktu malam.", "turtles (penyu)", "cats (kucing)", "Penyu di Malaysia seperti di Terengganu bertelur di pantai.", "Sea turtles lay eggs on clean beaches.", "Sea Life"],
+        ["🪼", "Be careful of a clear stinging sea animal called a ___.", "Berhati-hati dengan haiwan laut lembut menyengat:", "jellyfish (obor-obor)", "shell (cangkerang)", "Obor-obor boleh menyengat kulit jika disentuh.", "Do not touch a jellyfish.", "Sea Safety"],
+        ["🐟🪸", "Colourful fish live around coral ___.", "Ikan berwarna-warni tinggal di ___ karang.", "reefs (terumbu karang)", "beds (katil)", "Terumbu karang ialah rumah bagi hidupan laut.", "Fish live safely in coral reefs.", "Sea Life"],
+        ["♻️", "What does this green symbol mean?", "Apakah maksud simbol hijau ini?", "Recycle (Kitar semula)", "Litter (Buang merata)", "Tiga anak panah membentuk kitar semula botol & tin.", "Three arrows mean Recycle.", "Environment"],
+        ["🗑️", "Put empty plastic bottles in the ___.", "Buang botol plastik kosong ke dalam ___.", "rubbish bin (tong sampah)", "sea (laut)", "Tong sampah memastikan pantai kekal bersih.", "Always use a rubbish bin.", "Environment"],
+        // 21-25
+        ["🚫🗑️", "Do NOT ___ on the beach!", "JANGAN ___ di pantai!", "litter (buang sampah merata)", "smile (senyum)", "Membuang sampah merata merosakkan keindahan pantai.", "Never litter on the beach.", "Environment"],
+        ["🐢💔", "Plastic bags in the sea can hurt ___.", "Beg plastik di laut boleh mencederakan ___.", "turtles & fish (penyu & ikan)", "clouds (awan)", "Penyu mungkin menyangka plastik itu obor-obor!", "Sea animals may swallow plastic by mistake.", "Environment"],
+        ["🧹🏖️", "When we pick up rubbish together, we ___ the beach.", "Bila kita kutip sampah bersama, kita ___ pantai.", "clean (membersihkan)", "dirty (mengotorkan)", "Gotong-royong membersihkan pantai amat mulia.", "Picking up litter cleans the beach.", "Values"],
+        ["🥤🔄", "Bring a ___ water bottle instead of plastic cups.", "Bawa botol air ___ bagi mengurangkan plastik.", "reusable (boleh guna semula)", "broken (pecah)", "Botol guna semula mengurangkan sampah pantai.", "Reusable bottles reduce plastic waste.", "Environment"],
+        ["🐬😊", "Sea animals are happy in ___ water.", "Hidupan laut gembira di dalam air yang ___.", "clean (bersih)", "dirty (kotor)", "Air laut bersih penting untuk semua hidupan laut.", "Clean water keeps sea animals healthy.", "Environment"],
+        // 26-30
+        ["🏊", "In the shallow sea, children love to ___.", "Di laut cetek, kanak-kanak suka ___.", "swim / splash (berenang)", "sleep (tidur)", "Berenang dengan pengawasan dewasa sangat seronok.", "Swimming safely in the sea is fun.", "Activities"],
+        ["🌬️", "Air blowing softly at the beach is a sea ___.", "Angin lembut bertiup di pantai ialah ___ laut.", "breeze (bayu/angin lembut)", "rock (batu)", "Bayu laut terasa nyaman dan sejuk.", "A sea breeze feels cool and fresh.", "Nature"],
+        ["🌅", "In the evening, watch the orange ___ over the sea.", "Waktu senja, saksikan ___ jingga di atas laut.", "sunset (matahari terbenam)", "raincoat (baju hujan)", "Langit berubah jingga ketika matahari terbenam.", "Sunsets paint the sky orange over the sea.", "Nature"],
+        ["👣", "Walking on wet sand leaves your ___.", "Berjalan atas pasir basah meninggalkan ___.", "footprints (tapak kaki)", "books (buku)", "Tapak kaki kita tercetak pada pasir lembut.", "Wet sand shows our footprints.", "Nature"],
+        ["💙🌍", "If we love our beach, we keep it ___ and green!", "Jika sayangkan pantai, kita jaga supaya ___!", "clean (bersih)", "messy (bersepah)", "Pantai bersih milik kita bersama untuk dinikmati.", "Love our beach by keeping it clean!", "Values"]
+      ]
+    }
+  ];
+
+  const TOTAL_QUESTIONS = UNITS.reduce((s, u) => s + u.items.length, 0);
+
+  /* =====================================================================
+     STORAGE & STATE
+     ===================================================================== */
+  const STORAGE_KEY = 'eng_darjah1_3d_v1';
+  let store = {
+    results: {}, // { [unitId]: { [qIdx]: true|false } }
+    soundOn: true,
+    slowSpeech: false
+  };
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && typeof parsed === 'object') {
+        store = { ...store, ...parsed, results: parsed.results || {} };
+      }
+    }
+  } catch (e) {}
+
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  let state = {
+    view: 'home',
+    carouselIdx: 0,
+    fcUnitId: 1,
+    fcOrder: [],
+    fcIdx: 0,
+    fcFlipped: false,
+    qUnitId: 1,
+    qMode: 'all',
+    qDeck: [],       // [{ qIdx, item, options: [{text, ok}], chosen: null|0|1 }]
+    qPos: 0,
+    qDone: false,
+    hintOpen: false
+  };
+
+  /* =====================================================================
+     AUDIO ENGINE: WEB AUDIO SFX + WEB SPEECH API (EN & BM)
+     ===================================================================== */
+  let audioCtx = null;
+  function getCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTone(freq, dur = 0.14, type = 'sine', vol = 0.12, delay = 0) {
+    if (!store.soundOn) return;
+    const ctx = getCtx();
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  }
+
+  const sfx = {
+    click() { playTone(560, 0.06, 'triangle', 0.08); },
+    flip() { playTone(360, 0.08, 'sine', 0.08); playTone(520, 0.09, 'sine', 0.06, 0.05); },
+    correct() {
+      playTone(523.25, 0.12, 'triangle', 0.13, 0);
+      playTone(659.25, 0.12, 'triangle', 0.13, 0.09);
+      playTone(783.99, 0.22, 'triangle', 0.15, 0.18);
+    },
+    wrong() {
+      playTone(280, 0.16, 'sawtooth', 0.07, 0);
+      playTone(220, 0.24, 'sawtooth', 0.07, 0.12);
+    },
+    win() {
+      [523, 659, 784, 1046].forEach((n, i) => playTone(n, 0.2, 'triangle', 0.13, i * 0.1));
+    }
+  };
+
+  let cachedVoices = [];
+  if ('speechSynthesis' in window) {
+    const loadVoices = () => { cachedVoices = window.speechSynthesis.getVoices() || []; };
+    loadVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }
+
+  function pickVoice(lang) {
+    if (!cachedVoices.length) return null;
+    if (lang === 'en') {
+      return cachedVoices.find(v => /en[-_](GB|MY|US|AU)/i.test(v.lang)) ||
+             cachedVoices.find(v => /^en/i.test(v.lang)) || null;
+    }
+    return cachedVoices.find(v => /^ms/i.test(v.lang)) ||
+           cachedVoices.find(v => /^id/i.test(v.lang)) || null;
+  }
+
+  function speak(text, lang = 'en') {
+    if (!store.soundOn) {
+      showToast('🔇 Audio sedang dimatikan. Tekan butang Audio di atas.');
+      return;
+    }
+    if (!('speechSynthesis' in window)) {
+      showToast('Pelayar ini tidak menyokong bacaan suara automatik.');
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const clean = String(text)
+        .replace(/___+/g, ' blank ')
+        .replace(/[()]/g, ', ')
+        .replace(/[^\p{L}\p{N}\s.,!?'"’/-]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (!clean) return;
+      const u = new SpeechSynthesisUtterance(clean);
+      const voice = pickVoice(lang);
+      if (voice) u.voice = voice;
+      u.lang = lang === 'en' ? (voice ? voice.lang : 'en-GB') : (voice ? voice.lang : 'ms-MY');
+      u.rate = store.slowSpeech ? 0.72 : (lang === 'en' ? 0.92 : 0.98);
+      u.pitch = 1.05;
+      window.speechSynthesis.speak(u);
+    } catch (e) {
+      showToast('Audio suara tidak tersedia pada peranti ini.');
+    }
+  }
+
+  /* =====================================================================
+     HELPERS & DONUT CHART RENDERER (PURE SVG)
+     ===================================================================== */
+  const $ = id => document.getElementById(id);
+
+  function getUnit(id) { return UNITS.find(u => u.id === Number(id)) || UNITS[0]; }
+
+  function getUnitStats(unitId) {
+    const u = getUnit(unitId);
+    const rec = store.results[unitId] || {};
+    let ok = 0, no = 0;
+    for (let i = 0; i < u.items.length; i++) {
+      if (rec[i] === true) ok++;
+      else if (rec[i] === false) no++;
+    }
+    return { ok, no, total: u.items.length, rem: u.items.length - ok - no };
+  }
+
+  function getTotalStats() {
+    let ok = 0, no = 0;
+    UNITS.forEach(u => {
+      const s = getUnitStats(u.id);
+      ok += s.ok; no += s.no;
+    });
+    return { ok, no, total: TOTAL_QUESTIONS, rem: TOTAL_QUESTIONS - ok - no };
+  }
+
+  function updateTopScore() {
+    const t = getTotalStats();
+    $('topCorrect').textContent = t.ok;
+    $('topWrong').textContent = t.no;
+  }
+
+  function renderDonut(container, ok, no, total, sizeClass = '', subtitle = 'Betul') {
+    const r = 44;
+    const c = 2 * Math.PI * r;
+    const safeTotal = Math.max(1, total);
+    const okLen = (ok / safeTotal) * c;
+    const noLen = (no / safeTotal) * c;
+    const answered = ok + no;
+    const pct = answered > 0 ? Math.round((ok / answered) * 100) : 0;
+    const labelMain = answered > 0 ? `${pct}%` : `0%`;
+    const sub = answered > 0 ? `${ok}/${answered} ${subtitle}` : `0/${total} Dijawab`;
+
+    container.innerHTML = `
+      <svg class="donut-svg ${sizeClass}" viewBox="0 0 120 120" role="img" aria-label="Graf donat: ${ok} betul, ${no} salah daripada ${total}">
+        <circle cx="60" cy="60" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="18"></circle>
+        <circle class="donut-seg" cx="60" cy="60" r="${r}" fill="none" stroke="#10b981" stroke-width="18"
+          stroke-linecap="${okLen > 0 ? 'butt' : 'round'}"
+          stroke-dasharray="${okLen} ${c - okLen}"
+          stroke-dashoffset="0"
+          transform="rotate(-90 60 60)"></circle>
+        <circle class="donut-seg" cx="60" cy="60" r="${r}" fill="none" stroke="#f43f5e" stroke-width="18"
+          stroke-dasharray="${noLen} ${c - noLen}"
+          stroke-dashoffset="${-okLen}"
+          transform="rotate(-90 60 60)"></circle>
+        <circle cx="60" cy="60" r="32" fill="#ffffff"></circle>
+        <text x="60" y="57" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="21" font-weight="700" fill="#1e293b">${labelMain}</text>
+        <text x="60" y="74" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9.2" font-weight="800" fill="#64748b">${sub}</text>
+      </svg>
+      <div class="donut-legend">
+        <span class="lg-item"><i class="lg-dot" style="background:#10b981"></i> Betul: ${ok}</span>
+        <span class="lg-item"><i class="lg-dot" style="background:#f43f5e"></i> Salah: ${no}</span>
+        <span class="lg-item"><i class="lg-dot" style="background:#cbd5e1"></i> Baki: ${Math.max(0, total - ok - no)}</span>
+      </div>`;
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  /* CONFETTI */
+  const cCanvas = $('confettiCanvas');
+  const cCtx = cCanvas.getContext('2d');
+  let particles = [];
+  let animId = null;
+
+  function resizeCanvas() {
+    cCanvas.width = window.innerWidth;
+    cCanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function launchConfetti(count = 42) {
+    const cols = ['#10b981','#f59e0b','#4f46e5','#ec4899','#06b6d4','#fde047'];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: cCanvas.width * (0.25 + Math.random() * 0.5),
+        y: cCanvas.height * 0.3,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 9 - 3,
+        size: 6 + Math.random() * 6,
+        color: cols[i % cols.length],
+        rot: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 12,
+        life: 70 + Math.random() * 35
+      });
+    }
+    if (!animId) tickConfetti();
+  }
+
+  function tickConfetti() {
+    cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.28;
+      p.rot += p.vr;
+      p.life--;
+      cCtx.save();
+      cCtx.translate(p.x, p.y);
+      cCtx.rotate((p.rot * Math.PI) / 180);
+      cCtx.globalAlpha = Math.min(1, p.life / 25);
+      cCtx.fillStyle = p.color;
+      cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      cCtx.restore();
+    }
+    if (particles.length) animId = requestAnimationFrame(tickConfetti);
+    else animId = null;
+  }
+
+  /* =====================================================================
+     NAVIGATION
+     ===================================================================== */
+  function switchView(name) {
+    state.view = name;
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+    const target = $(`view-${name}`);
+    if (target) target.classList.add('active');
+    if (name === 'home') { renderUnitCarousel(); renderUnitsGrid(); }
+    if (name === 'flashcards') { renderFlashcards(); }
+    if (name === 'quiz') { renderQuiz(); }
+    if (name === 'stats') { renderStatsView(); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => { sfx.click(); switchView(btn.dataset.view); });
+  });
+  $('brandHome').addEventListener('click', () => { sfx.click(); switchView('home'); });
+
+  function updateToolButtons() {
+    $('soundToggle').textContent = store.soundOn ? '🔊 Audio' : '🔇 Senyap';
+    $('soundToggle').classList.toggle('off', !store.soundOn);
+    $('speedToggle').textContent = store.slowSpeech ? '🐢 Perlahan' : '🐇 Normal';
+  }
+  $('soundToggle').addEventListener('click', () => {
+    store.soundOn = !store.soundOn;
+    if (!store.soundOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    saveStore(); updateToolButtons();
+    if (store.soundOn) { sfx.click(); showToast('🔊 Audio dihidupkan'); }
+  });
+  $('speedToggle').addEventListener('click', () => {
+    store.slowSpeech = !store.slowSpeech;
+    saveStore(); updateToolButtons(); sfx.click();
+    showToast(store.slowSpeech ? '🐢 Kelajuan suara perlahan (sesuai untuk murid).' : '🐇 Kelajuan suara normal.');
+  });
+
+  /* Populate Unit Selects */
+  function populateUnitSelects() {
+    const opts = UNITS.map(u => `<option value="${u.id}">${u.icon} ${escHtml(u.title)} (${u.bm})</option>`).join('');
+    $('fcUnitSelect').innerHTML = opts;
+    $('qUnitSelect').innerHTML = opts;
+  }
+
+  /* =====================================================================
+     VIEW 1: 3D UNIT CAROUSEL & GRID
+     ===================================================================== */
+  function getCarouselRadius() {
+    return window.innerWidth < 680 ? 375 : 445;
+  }
+
+  function renderUnitCarousel() {
+    const ring = $('unitCarouselRing');
+    const dots = $('unitDots');
+    const r = getCarouselRadius();
+    const step = 360 / UNITS.length;
+
+    ring.innerHTML = UNITS.map((u, idx) => {
+      const st = getUnitStats(u.id);
+      const pct = Math.round(((st.ok + st.no) / st.total) * 100);
+      return `
+        <div class="unit3d-card" data-idx="${idx}" style="background:${u.grad};transform:rotateY(${idx * step}deg) translateZ(${r}px);">
+          <div class="unit3d-top">
+            <span class="unit-pill">UNIT ${u.id} • 30 SOALAN</span>
+            <span class="unit-pill">✅ ${st.ok}</span>
+          </div>
+          <div class="unit3d-emoji">${u.icon}</div>
+          <div>
+            <h3 class="unit3d-title">${escHtml(u.title.replace(/^Unit \d+:\s*/, ''))}</h3>
+            <div class="unit3d-bm">${escHtml(u.bm)}</div>
+            <div class="unit3d-progress"><span style="width:${pct}%"></span></div>
+            <div style="text-align:center;font-size:0.74rem;font-weight:800;margin-top:4px;opacity:.92;">${st.ok + st.no}/${st.total} dijawab (${pct}%)</div>
+          </div>
+          <div class="unit3d-actions">
+            <button class="btn-white" data-act="quiz" data-uid="${u.id}">🎮 Kuiz</button>
+            <button class="btn-glass" data-act="fc" data-uid="${u.id}">🃏 Kad 3D</button>
+          </div>
+        </div>`;
+    }).join('');
+
+    dots.innerHTML = UNITS.map((u, idx) =>
+      `<button class="u-dot ${idx === ((state.carouselIdx % UNITS.length) + UNITS.length) % UNITS.length ? 'active' : ''}" data-idx="${idx}">U${u.id}</button>`
+    ).join('');
+
+    rotateCarousel();
+
+    ring.querySelectorAll('[data-act]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        sfx.click();
+        const uid = Number(btn.dataset.uid);
+        if (btn.dataset.act === 'quiz') openQuiz(uid, 'all');
+        else openFlashcards(uid);
+      });
+    });
+
+    ring.querySelectorAll('.unit3d-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.idx);
+        const cur = ((state.carouselIdx % UNITS.length) + UNITS.length) % UNITS.length;
+        if (idx !== cur) {
+          let diff = idx - cur;
+          if (diff > UNITS.length / 2) diff -= UNITS.length;
+          if (diff < -UNITS.length / 2) diff += UNITS.length;
+          state.carouselIdx += diff;
+          sfx.flip();
+          rotateCarousel();
+        }
+      });
+    });
+
+    dots.querySelectorAll('.u-dot').forEach(d => {
+      d.addEventListener('click', () => {
+        const idx = Number(d.dataset.idx);
+        const cur = ((state.carouselIdx % UNITS.length) + UNITS.length) % UNITS.length;
+        let diff = idx - cur;
+        if (diff > UNITS.length / 2) diff -= UNITS.length;
+        if (diff < -UNITS.length / 2) diff += UNITS.length;
+        state.carouselIdx += diff;
+        sfx.click();
+        rotateCarousel();
+      });
+    });
+  }
+
+  function rotateCarousel() {
+    const step = 360 / UNITS.length;
+    $('unitCarouselRing').style.transform = `rotateY(${-state.carouselIdx * step}deg)`;
+    const active = ((state.carouselIdx % UNITS.length) + UNITS.length) % UNITS.length;
+    const u = UNITS[active];
+    $('unitCarouselInfo').textContent = `${u.icon} Unit ${u.id}: ${u.bm}`;
+    document.querySelectorAll('.u-dot').forEach((d, i) => d.classList.toggle('active', i === active));
+  }
+
+  $('uPrevBtn').addEventListener('click', () => { state.carouselIdx--; sfx.flip(); rotateCarousel(); });
+  $('uNextBtn').addEventListener('click', () => { state.carouselIdx++; sfx.flip(); rotateCarousel(); });
+
+  // Swipe / Drag for 3D unit carousel
+  (function bindCarouselSwipe() {
+    const stage = $('unitCarouselStage');
+    let startX = null;
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      startX = e.clientX;
+    });
+    stage.addEventListener('pointerup', e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 40) {
+        state.carouselIdx += dx < 0 ? 1 : -1;
+        sfx.flip();
+        rotateCarousel();
+      }
+      startX = null;
+    });
+    stage.addEventListener('pointercancel', () => { startX = null; });
+  })();
+
+  window.addEventListener('resize', () => {
+    if (state.view === 'home') renderUnitCarousel();
+  });
+
+  function renderUnitsGrid() {
+    $('unitsGrid').innerHTML = UNITS.map(u => {
+      const st = getUnitStats(u.id);
+      const pct = Math.round((st.ok / st.total) * 100);
+      return `
+        <article class="u-tile">
+          <div class="u-tile-head">
+            <div class="u-tile-icon" style="background:${u.grad}">${u.icon}</div>
+            <div>
+              <h4 class="u-tile-title">${escHtml(u.title)}</h4>
+              <div class="u-tile-sub">${escHtml(u.bm)} • 30 soalan</div>
+            </div>
+          </div>
+          <div class="u-tile-bar">
+            <div class="mini-track"><i style="width:${pct}%"></i></div>
+            <span>✅ ${st.ok}/30</span>
+          </div>
+          <div class="u-tile-btns">
+            <button class="btn btn-primary btn-sm" data-grid-quiz="${u.id}">🎮 Kuiz</button>
+            <button class="btn btn-soft btn-sm" data-grid-fc="${u.id}">🃏 Kad 3D</button>
+          </div>
+        </article>`;
+    }).join('');
+
+    $('unitsGrid').querySelectorAll('[data-grid-quiz]').forEach(b =>
+      b.addEventListener('click', () => { sfx.click(); openQuiz(Number(b.dataset.gridQuiz), 'all'); })
+    );
+    $('unitsGrid').querySelectorAll('[data-grid-fc]').forEach(b =>
+      b.addEventListener('click', () => { sfx.click(); openFlashcards(Number(b.dataset.gridFc)); })
+    );
+  }
+
+  /* =====================================================================
+     VIEW 2: 3D FLASHCARD CAROUSEL
+     ===================================================================== */
+  function openFlashcards(unitId) {
+    state.fcUnitId = unitId;
+    const u = getUnit(unitId);
+    state.fcOrder = u.items.map((_, i) => i);
+    state.fcIdx = 0;
+    state.fcFlipped = false;
+    $('fcUnitSelect').value = String(unitId);
+    switchView('flashcards');
+  }
+
+  function renderFlashcards() {
+    const u = getUnit(state.fcUnitId);
+    if (!state.fcOrder.length || state.fcOrder.length !== u.items.length) {
+      state.fcOrder = u.items.map((_, i) => i);
+    }
+    const stage = $('fcStage');
+    const total = state.fcOrder.length;
+    $('fcCounter').textContent = `Kad ${state.fcIdx + 1} / ${total}`;
+
+    // Render sliding 3-card 3D window (prev, center, next) for crisp performance
+    const indices = [];
+    for (let offset = -1; offset <= 1; offset++) {
+      const pos = (state.fcIdx + offset + total) % total;
+      indices.push({ pos, offset, item: u.items[state.fcOrder[pos]] });
+    }
+
+    stage.innerHTML = indices.map(({ pos, offset, item }) => {
+      const [vis, enQ, bmQ, ans, wrong, tipBM, tipEN, cat] = item;
+      const cls = offset === 0 ? 'center' : (offset < 0 ? 'prev' : 'next');
+      const flipCls = offset === 0 && state.fcFlipped ? 'flipped' : '';
+      return `
+        <div class="fc-slot ${cls} ${flipCls}" data-offset="${offset}">
+          <div class="fc-inner">
+            <div class="fc-face fc-front" style="background:${u.grad}">
+              <div class="fc-tag-row">
+                <span class="fc-chip">${u.icon} Unit ${u.id} • #${pos + 1}</span>
+                <span class="fc-chip">${escHtml(cat)}</span>
+              </div>
+              <div class="fc-visual" aria-hidden="true">${vis}</div>
+              <div>
+                <div class="fc-word">${escHtml(ans)}</div>
+                <p class="fc-prompt">${escHtml(enQ)}</p>
+                <div class="fc-audio-row">
+                  <button class="audio-btn" data-speak-en="${escHtml(ans.replace(/\s*\(.*?\)/g,''))}">🔊 EN</button>
+                  <button class="audio-btn" data-speak-bm="${escHtml(bmQ)}">🔊 BM</button>
+                </div>
+              </div>
+              <div class="flip-hint">Ketuk kad untuk pusing 3D &amp; lihat penjelasan 🔄</div>
+            </div>
+
+            <div class="fc-face fc-back">
+              <div class="fc-tag-row">
+                <span class="fc-chip">🇲🇾 Penerangan Kad #${pos + 1}</span>
+                <span class="fc-chip">${escHtml(cat)}</span>
+              </div>
+              <div style="text-align:center;font-size:2.4rem;">${vis}</div>
+              <div class="fc-answer-big">✅ ${escHtml(ans)}</div>
+              <div class="fc-back-box">
+                <h4>📖 Soalan Dwi Bahasa</h4>
+                <p>${escHtml(enQ)}<br><span style="color:#64748b">${escHtml(bmQ)}</span></p>
+              </div>
+              <div class="fc-back-box" style="background:#fffbeb;border-color:#fde68a;">
+                <h4 style="color:#b45309">💡 Cara Ingat &amp; Faham</h4>
+                <p>${escHtml(tipBM)}</p>
+                <p style="color:#4338ca;font-size:0.82rem;margin-top:4px;">EN: ${escHtml(tipEN)}</p>
+              </div>
+              <div class="fc-audio-row">
+                <button class="audio-btn" data-speak-en="${escHtml(enQ + '. Answer: ' + ans.replace(/\s*\(.*?\)/g,''))}">🔊 Baca EN</button>
+                <button class="audio-btn" data-speak-bm="${escHtml(tipBM)}">🔊 Dengar Tip</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    stage.querySelectorAll('.fc-slot').forEach(slot => {
+      slot.addEventListener('click', e => {
+        if (e.target.closest('[data-speak-en]') || e.target.closest('[data-speak-bm]')) return;
+        const off = Number(slot.dataset.offset);
+        if (off === 0) {
+          state.fcFlipped = !state.fcFlipped;
+          sfx.flip();
+          slot.classList.toggle('flipped', state.fcFlipped);
+        } else {
+          state.fcIdx = (state.fcIdx + off + total) % total;
+          state.fcFlipped = false;
+          sfx.click();
+          renderFlashcards();
+        }
+      });
+    });
+
+    stage.querySelectorAll('[data-speak-en]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation(); speak(b.dataset.speakEn, 'en');
+    }));
+    stage.querySelectorAll('[data-speak-bm]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation(); speak(b.dataset.speakBm, 'ms');
+    }));
+  }
+
+  $('fcUnitSelect').addEventListener('change', e => openFlashcards(Number(e.target.value)));
+  $('fcShuffleBtn').addEventListener('click', () => {
+    state.fcOrder = shuffle(state.fcOrder);
+    state.fcIdx = 0; state.fcFlipped = false; sfx.flip(); renderFlashcards();
+    showToast('🔀 Flashcard telah dikocok secara rawak!');
+  });
+  $('fcPrevBtn').addEventListener('click', () => {
+    state.fcIdx = (state.fcIdx - 1 + state.fcOrder.length) % state.fcOrder.length;
+    state.fcFlipped = false; sfx.click(); renderFlashcards();
+  });
+  $('fcNextBtn').addEventListener('click', () => {
+    state.fcIdx = (state.fcIdx + 1) % state.fcOrder.length;
+    state.fcFlipped = false; sfx.click(); renderFlashcards();
+  });
+  $('fcFlipBtn').addEventListener('click', () => {
+    state.fcFlipped = !state.fcFlipped; sfx.flip();
+    const c = $('fcStage').querySelector('.fc-slot.center');
+    if (c) c.classList.toggle('flipped', state.fcFlipped);
+  });
+  $('fcGoQuizBtn').addEventListener('click', () => { sfx.click(); openQuiz(state.fcUnitId, 'all'); });
+
+  // Swipe support for flashcards
+  (function bindFcSwipe() {
+    const stage = $('fcStage');
+    let sx = null;
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      sx = e.clientX;
+    });
+    stage.addEventListener('pointerup', e => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 55) {
+        state.fcIdx = (state.fcIdx + (dx < 0 ? 1 : -1) + state.fcOrder.length) % state.fcOrder.length;
+        state.fcFlipped = false; sfx.click(); renderFlashcards();
+      }
+      sx = null;
+    });
+  })();
+
+  /* =====================================================================
+     VIEW 3: INTERACTIVE 3D QUIZ (A / B) + STEP-BY-STEP EXPLANATION
+     ===================================================================== */
+  function openQuiz(unitId, mode = 'all') {
+    state.qUnitId = unitId;
+    state.qMode = mode;
+    $('qUnitSelect').value = String(unitId);
+    $('qModeSelect').value = mode;
+    buildQuizDeck();
+    switchView('quiz');
+  }
+
+  function buildQuizDeck() {
+    const u = getUnit(state.qUnitId);
+    const rec = store.results[u.id] || {};
+    let indices = u.items.map((_, i) => i);
+
+    if (state.qMode === 'wrong') {
+      const wrongIdx = indices.filter(i => rec[i] === false);
+      if (!wrongIdx.length) {
+        showToast('🎉 Tiada soalan salah dalam unit ini! Membuka semua 30 soalan.');
+        state.qMode = 'all';
+        $('qModeSelect').value = 'all';
+      } else {
+        indices = wrongIdx;
+      }
+    } else if (state.qMode === 'random10') {
+      indices = shuffle(indices).slice(0, 10);
+    }
+
+    state.qDeck = indices.map(qIdx => {
+      const item = u.items[qIdx];
+      const flip = Math.random() < 0.5;
+      const options = flip
+        ? [{ text: item[4], ok: false }, { text: item[3], ok: true }]
+        : [{ text: item[3], ok: true }, { text: item[4], ok: false }];
+      return { qIdx, item, options, chosen: null };
+    });
+    state.qPos = 0;
+    state.qDone = false;
+    state.hintOpen = false;
+  }
+
+  function getDeckStats() {
+    let ok = 0, no = 0;
+    state.qDeck.forEach(d => {
+      if (d.chosen !== null) {
+        if (d.options[d.chosen].ok) ok++;
+        else no++;
+      }
+    });
+    const total = state.qDeck.length;
+    return { ok, no, total, rem: total - ok - no };
+  }
+
+  function renderQuizSidebar() {
+    const st = getDeckStats();
+    renderDonut($('liveDonut'), st.ok, st.no, st.total);
+    $('sideOk').textContent = st.ok;
+    $('sideNo').textContent = st.no;
+    $('sideRem').textContent = st.rem;
+
+    $('qMap').innerHTML = state.qDeck.map((d, i) => {
+      let cls = '';
+      if (i === state.qPos && !state.qDone) cls = 'cur';
+      else if (d.chosen !== null) cls = d.options[d.chosen].ok ? 'ok' : 'no';
+      return `<button class="q-dot ${cls}" data-jump="${i}" title="Soalan ${i + 1}">${i + 1}</button>`;
+    }).join('');
+
+    $('qMap').querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.qDone = false;
+        state.qPos = Number(btn.dataset.jump);
+        state.hintOpen = false;
+        sfx.click();
+        renderQuiz();
+      });
+    });
+  }
+
+  function renderQuiz() {
+    if (!state.qDeck.length) buildQuizDeck();
+    renderQuizSidebar();
+    const area = $('quizMainArea');
+    const u = getUnit(state.qUnitId);
+
+    if (state.qDone) {
+      const st = getDeckStats();
+      const pct = st.total ? Math.round((st.ok / st.total) * 100) : 0;
+      const stars = pct >= 85 ? '⭐⭐⭐' : pct >= 55 ? '⭐⭐' : '⭐';
+      const praise = pct >= 85 ? 'Hebat Sekali! Cemerlang!' : pct >= 55 ? 'Bagus! Teruskan Usaha!' : 'Usaha Yang Baik! Jom Cuba Lagi!';
+      const nextUid = u.id < 10 ? u.id + 1 : 1;
+
+      area.innerHTML = `
+        <div class="summary-card">
+          <div class="stars-row">${stars}</div>
+          <h2>${praise}</h2>
+          <p style="color:var(--muted);font-weight:700;margin:0 0 14px;">${escHtml(u.title)} (${escHtml(u.bm)})</p>
+          <div class="donut-wrap" id="summaryDonut" style="margin:12px 0 18px;"></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+            <button class="btn btn-primary" id="sumRetryBtn">🔄 Ulang Kuiz Ini</button>
+            ${st.no > 0 ? `<button class="btn btn-amber" id="sumWrongBtn">🎯 Ulang ${st.no} Soalan Salah</button>` : ''}
+            <button class="btn btn-good" id="sumNextUnitBtn">➡️ Unit ${nextUid}</button>
+            <button class="btn btn-soft" id="sumStatsBtn">🍩 Lihat Semua Graf</button>
+          </div>
+        </div>`;
+      renderDonut($('summaryDonut'), st.ok, st.no, st.total, 'lg');
+      $('sumRetryBtn').addEventListener('click', () => { sfx.click(); openQuiz(u.id, 'all'); });
+      if ($('sumWrongBtn')) $('sumWrongBtn').addEventListener('click', () => { sfx.click(); openQuiz(u.id, 'wrong'); });
+      $('sumNextUnitBtn').addEventListener('click', () => { sfx.click(); openQuiz(nextUid, 'all'); });
+      $('sumStatsBtn').addEventListener('click', () => { sfx.click(); switchView('stats'); });
+      return;
+    }
+
+    const entry = state.qDeck[state.qPos];
+    const [vis, enQ, bmQ, ansText, wrongText, tipBM, tipEN, cat] = entry.item;
+    const pctDone = ((state.qPos + 1) / state.qDeck.length) * 100;
+    const answered = entry.chosen !== null;
+    const isRight = answered && entry.options[entry.chosen].ok;
+    const rightLetter = entry.options[0].ok ? 'A' : 'B';
+
+    area.innerHTML = `
+      <div class="quiz-card" id="activeQuizCard">
+        <div class="q-meta">
+          <span class="q-unit-badge" style="background:${u.grad}">${u.icon} Unit ${u.id}: ${escHtml(u.bm)}</span>
+          <span class="q-num">Soalan ${state.qPos + 1} / ${state.qDeck.length}</span>
+        </div>
+        <div class="q-progress"><span style="width:${pctDone}%"></span></div>
+
+        <div class="q-visual-stage" style="background:${u.bgSoft}">
+          <svg class="q-visual-svg" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true">
+            <circle cx="50" cy="30" r="36" fill="#fff"/>
+            <circle cx="350" cy="110" r="44" fill="#fff"/>
+            <path d="M0 110 Q100 70 200 105 T400 95 L400 140 L0 140Z" fill="#fff"/>
+          </svg>
+          <span class="q-cat-pill">🏷️ ${escHtml(cat)}</span>
+          <div class="q-emoji-big" aria-label="Gambar soalan">${vis}</div>
+        </div>
+
+        <h3 class="q-text-en">${escHtml(enQ)}</h3>
+        <p class="q-text-bm">${escHtml(bmQ)}</p>
+
+        <div class="q-audio-bar">
+          <button class="q-audio-btn" id="qSpeakEnBtn">🔊 Baca Soalan (EN)</button>
+          <button class="q-audio-btn" id="qSpeakBmBtn">🔊 Baca Soalan (BM)</button>
+          <button class="q-audio-btn" id="qHintBtn" style="background:#fffbeb;border-color:#fde68a;color:#92400e;">💡 Petunjuk</button>
+        </div>
+
+        <div class="hint-box ${state.hintOpen ? 'show' : ''}" id="qHintBox">
+          💡 <strong>Petunjuk:</strong> Perhatikan gambar <strong>${vis}</strong> dan kategori <strong>${escHtml(cat)}</strong>. ${escHtml(tipBM.split('.')[0])}.
+        </div>
+
+        <div class="options-ab">
+          ${entry.options.map((opt, idx) => {
+            const letter = idx === 0 ? 'A' : 'B';
+            let cls = '';
+            if (answered) {
+              if (opt.ok) cls = 'correct';
+              else if (idx === entry.chosen) cls = 'wrong';
+              else cls = 'dimmed';
+            }
+            return `
+              <button class="opt-btn ${cls}" data-letter="${letter}" data-opt="${idx}" ${answered ? 'disabled' : ''}>
+                <span class="opt-letter">${letter}</span>
+                <span class="opt-label">${escHtml(opt.text)}</span>
+              </button>`;
+          }).join('')}
+        </div>
+
+        <div class="explain-panel ${answered ? (isRight ? 'show is-good' : 'show is-bad') : ''}" id="explainPanel">
+          ${answered ? `
+            <div class="exp-title">
+              <span>${isRight ? '🎉 Tahniah! Jawapan Anda BETUL!' : `💪 Hampir tepat! Jawapan betul ialah ${rightLetter}`}</span>
+              <button class="audio-btn" id="expSpeakBtn" style="background:#fff;border-color:#cbd5e1;">🔊 Dengar Penerangan</button>
+            </div>
+            <div class="exp-steps">
+              <div>🧭 <strong>Cara Untuk Mendapatkan Jawapan:</strong></div>
+              <ol>
+                <li><strong>Lihat gambar &amp; kata kunci:</strong> Perhatikan petunjuk visual (${vis}) dan soalan <em>"${escHtml(bmQ)}"</em>.</li>
+                <li><strong>Faham konsep (${escHtml(cat)}):</strong> ${escHtml(tipBM)}</li>
+                <li><strong>Pilih jawapan tepat:</strong> Oleh itu, jawapan yang betul ialah <strong>${rightLetter}: ${escHtml(ansText)}</strong> (bukan <em>${escHtml(wrongText)}</em>).</li>
+              </ol>
+              <div class="exp-en">🇬🇧 <strong>How to get the answer:</strong> ${escHtml(tipEN)} → <strong>${escHtml(ansText)}</strong></div>
+            </div>
+            <div class="exp-actions">
+              <button class="btn btn-soft btn-sm" id="expReadAnsBtn">🔊 Sebut Jawapan (EN)</button>
+              <button class="btn btn-primary" id="nextQBtn">${state.qPos + 1 < state.qDeck.length ? 'Soalan Seterusnya ➡️' : 'Lihat Keputusan & Graf Donat 🍩'}</button>
+            </div>
+          ` : ''}
+        </div>
+      </div>`;
+
+    // Bind audio & hint
+    $('qSpeakEnBtn').addEventListener('click', () => speak(enQ, 'en'));
+    $('qSpeakBmBtn').addEventListener('click', () => speak(bmQ, 'ms'));
+    $('qHintBtn').addEventListener('click', () => {
+      state.hintOpen = !state.hintOpen;
+      sfx.click();
+      $('qHintBox').classList.toggle('show', state.hintOpen);
+    });
+
+    // Subtle 3D tilt on desktop pointer hover
+    const card = $('activeQuizCard');
+    if (window.matchMedia('(hover: hover)').matches) {
+      card.addEventListener('mousemove', e => {
+        if (entry.chosen !== null) return;
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 4}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    }
+
+    // Bind A/B options
+    area.querySelectorAll('[data-opt]').forEach(btn => {
+      btn.addEventListener('click', () => answerQuestion(Number(btn.dataset.opt)));
+    });
+
+    if (answered) {
+      $('expSpeakBtn').addEventListener('click', () => speak(`${tipBM} Jawapan yang betul ialah ${rightLetter}, ${ansText}`, 'ms'));
+      $('expReadAnsBtn').addEventListener('click', () => speak(ansText.replace(/\s*\(.*?\)/g, ''), 'en'));
+      $('nextQBtn').addEventListener('click', goNextQuestion);
+    }
+  }
+
+  function answerQuestion(optIdx) {
+    const entry = state.qDeck[state.qPos];
+    if (!entry || entry.chosen !== null) return;
+    entry.chosen = optIdx;
+    const isOk = entry.options[optIdx].ok;
+
+    if (!store.results[state.qUnitId]) store.results[state.qUnitId] = {};
+    store.results[state.qUnitId][entry.qIdx] = isOk;
+    saveStore();
+    updateTopScore();
+    renderQuiz();
+
+    const card = $('activeQuizCard');
+    if (isOk) {
+      sfx.correct();
+      launchConfetti(36);
+      if (card) card.classList.add('pop');
+    } else {
+      sfx.wrong();
+      if (card) card.classList.add('shake');
+    }
+  }
+
+  function goNextQuestion() {
+    sfx.click();
+    state.hintOpen = false;
+    if (state.qPos + 1 < state.qDeck.length) {
+      state.qPos++;
+      renderQuiz();
+    } else {
+      state.qDone = true;
+      sfx.win();
+      launchConfetti(90);
+      renderQuiz();
+    }
+  }
+
+  $('qUnitSelect').addEventListener('change', e => openQuiz(Number(e.target.value), $('qModeSelect').value));
+  $('qModeSelect').addEventListener('change', e => openQuiz(Number($('qUnitSelect').value), e.target.value));
+  $('qStartBtn').addEventListener('click', () => { sfx.click(); buildQuizDeck(); renderQuiz(); });
+  $('qGoFlashBtn').addEventListener('click', () => { sfx.click(); openFlashcards(state.qUnitId); });
+
+  /* Keyboard shortcuts */
+  window.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (state.view === 'home') {
+      if (e.key === 'ArrowLeft') { state.carouselIdx--; sfx.flip(); rotateCarousel(); }
+      if (e.key === 'ArrowRight') { state.carouselIdx++; sfx.flip(); rotateCarousel(); }
+    } else if (state.view === 'flashcards') {
+      if (e.key === 'ArrowLeft') $('fcPrevBtn').click();
+      if (e.key === 'ArrowRight') $('fcNextBtn').click();
+      if (e.key === ' ') { e.preventDefault(); $('fcFlipBtn').click(); }
+    } else if (state.view === 'quiz' && !state.qDone) {
+      const entry = state.qDeck[state.qPos];
+      if (!entry) return;
+      if (entry.chosen === null) {
+        if (e.key.toLowerCase() === 'a' || e.key === '1') answerQuestion(0);
+        if (e.key.toLowerCase() === 'b' || e.key === '2') answerQuestion(1);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault(); goNextQuestion();
+      }
+    }
+  });
+
+  /* =====================================================================
+     VIEW 4: GRAF DONAT KESELURUHAN & SETIAP UNIT
+     ===================================================================== */
+  function renderStatsView() {
+    const t = getTotalStats();
+    renderDonut($('overallDonut'), t.ok, t.no, t.total, 'lg', 'Betul');
+    const ans = t.ok + t.no;
+    const acc = ans ? Math.round((t.ok / ans) * 100) : 0;
+    $('overallSummaryText').innerHTML =
+      `Anda telah menjawab <strong>${ans} / ${t.total}</strong> soalan merentasi 10 unit — ` +
+      `<strong style="color:var(--good-dark)">${t.ok} Betul</strong>, ` +
+      `<strong style="color:var(--bad-dark)">${t.no} Salah</strong> (Ketepatan: <strong>${acc}%</strong>).`;
+
+    $('unitDonutGrid').innerHTML = UNITS.map(u => {
+      const s = getUnitStats(u.id);
+      return `
+        <div class="donut-unit-card">
+          <h4>${u.icon} ${escHtml(u.title)}</h4>
+          <small>${escHtml(u.bm)}</small>
+          <div class="donut-wrap" id="ud_${u.id}"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%;margin-top:4px;">
+            <button class="btn btn-primary btn-sm" data-st-quiz="${u.id}">🎮 Kuiz</button>
+            ${s.no > 0
+              ? `<button class="btn btn-amber btn-sm" data-st-wrong="${u.id}">Ulang (${s.no})</button>`
+              : `<button class="btn btn-soft btn-sm" data-st-fc="${u.id}">🃏 Kad</button>`}
+          </div>
+        </div>`;
+    }).join('');
+
+    UNITS.forEach(u => {
+      const s = getUnitStats(u.id);
+      renderDonut($(`ud_${u.id}`), s.ok, s.no, s.total, 'sm');
+    });
+
+    $('unitDonutGrid').querySelectorAll('[data-st-quiz]').forEach(b =>
+      b.addEventListener('click', () => { sfx.click(); openQuiz(Number(b.dataset.stQuiz), 'all'); })
+    );
+    $('unitDonutGrid').querySelectorAll('[data-st-wrong]').forEach(b =>
+      b.addEventListener('click', () => { sfx.click(); openQuiz(Number(b.dataset.stWrong), 'wrong'); })
+    );
+    $('unitDonutGrid').querySelectorAll('[data-st-fc]').forEach(b =>
+      b.addEventListener('click', () => { sfx.click(); openFlashcards(Number(b.dataset.stFc)); })
+    );
+  }
+
+  /* =====================================================================
+     DOWNLOAD / EXPORT / RESET MODAL
+     ===================================================================== */
+  function triggerDownload(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function exportCSV() {
+    const rows = [['Unit', 'Tajuk BM', 'Betul', 'Salah', 'Baki', 'Jumlah', 'Peratus Betul (%)']];
+    UNITS.forEach(u => {
+      const s = getUnitStats(u.id);
+      const ans = s.ok + s.no;
+      rows.push([u.title, u.bm, s.ok, s.no, s.rem, s.total, ans ? Math.round((s.ok / ans) * 100) : 0]);
+    });
+    const t = getTotalStats();
+    const ta = t.ok + t.no;
+    rows.push(['JUMLAH KESELURUHAN', '10 Unit', t.ok, t.no, t.rem, t.total, ta ? Math.round((t.ok / ta) * 100) : 0]);
+    const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    triggerDownload('laporan-bi-darjah1.csv', csv, 'text/csv;charset=utf-8');
+    showToast('📊 Fail CSV berjaya dimuat turun!');
+  }
+
+  function exportHtmlReport() {
+    const t = getTotalStats();
+    const now = new Date().toLocaleString('ms-MY');
+    const trs = UNITS.map(u => {
+      const s = getUnitStats(u.id);
+      const ans = s.ok + s.no;
+      const pct = ans ? Math.round((s.ok / ans) * 100) : 0;
+      return `<tr><td>${u.icon} ${escHtml(u.title)}</td><td>${escHtml(u.bm)}</td><td style="color:#059669;font-weight:bold">${s.ok}</td><td style="color:#e11d48;font-weight:bold">${s.no}</td><td>${s.rem}</td><td><strong>${pct}%</strong></td></tr>`;
+    }).join('');
+    const html = `<!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><title>Laporan Bahasa Inggeris Darjah 1</title>
+<style>body{font-family:system-ui,sans-serif;padding:28px;background:#f8fafc;color:#1e293b}h1{color:#4338ca;margin-bottom:4px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08);margin-top:16px}th,td{padding:12px 14px;border-bottom:1px solid #e2e8f0;text-align:left}th{background:#4f46e5;color:#fff}.box{display:inline-block;background:#fff;padding:12px 20px;border-radius:12px;margin:8px 8px 8px 0;box-shadow:0 4px 12px rgba(0,0,0,.06)}@media print{button{display:none}}</style></head>
+<body><h1>📊 Laporan Kemajuan Bahasa Inggeris Darjah 1</h1><p>Tarikh janaan: ${escHtml(now)}</p>
+<div><span class="box">✅ Betul: <strong>${t.ok}</strong></span><span class="box">❌ Salah: <strong>${t.no}</strong></span><span class="box">📝 Baki: <strong>${t.rem}</strong></span><span class="box">🎯 Jumlah Soalan: <strong>${t.total}</strong></span></div>
+<table><thead><tr><th>Unit</th><th>Topik (BM)</th><th>Betul</th><th>Salah</th><th>Baki</th><th>Ketepatan</th></tr></thead><tbody>${trs}</tbody></table>
+<p style="margin-top:18px"><button onclick="window.print()" style="padding:10px 18px;background:#4f46e5;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:bold">🖨️ Cetak / Simpan PDF</button></p></body></html>`;
+    triggerDownload('laporan-bi-darjah1.html', html, 'text/html;charset=utf-8');
+    showToast('📄 Laporan HTML berjaya dimuat turun!');
+  }
+
+  async function downloadAppCopy() {
+    try {
+      if (location.protocol.startsWith('http')) {
+        const res = await fetch(location.href);
+        if (res.ok) {
+          const text = await res.text();
+          triggerDownload('index.html', text, 'text/html;charset=utf-8');
+          showToast('⬇️ Fail index.html berjaya dimuat turun!');
+          return;
+        }
+      }
+    } catch (e) {}
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    triggerDownload('index.html', html, 'text/html;charset=utf-8');
+    showToast('⬇️ Salinan index.html dimuat turun (sedia dimuat naik ke GitHub Pages).');
+  }
+
+  function openModal(title, body, buttons) {
+    $('modalTitle').textContent = title;
+    $('modalBody').textContent = body;
+    const act = $('modalActions');
+    act.innerHTML = '';
+    buttons.forEach(b => {
+      const el = document.createElement('button');
+      el.className = b.cls || 'btn btn-soft';
+      el.textContent = b.label;
+      el.addEventListener('click', () => { closeModal(); if (b.onClick) b.onClick(); });
+      act.appendChild(el);
+    });
+    $('modalBackdrop').classList.add('open');
+  }
+  function closeModal() { $('modalBackdrop').classList.remove('open'); }
+  $('modalBackdrop').addEventListener('click', e => { if (e.target === $('modalBackdrop')) closeModal(); });
+
+  $('dlReportHtmlBtn').addEventListener('click', () => { sfx.click(); exportHtmlReport(); });
+  $('dlReportCsvBtn').addEventListener('click', () => { sfx.click(); exportCSV(); });
+  $('dlAppFileBtn').addEventListener('click', () => { sfx.click(); downloadAppCopy(); });
+  $('openDownloadModalBtn').addEventListener('click', () => {
+    sfx.click();
+    openModal(
+      '⬇️ Muat Turun & Simpan',
+      'Pilih format fail yang ingin dimuat turun ke peranti anda:',
+      [
+        { label: '📄 Laporan HTML', cls: 'btn btn-primary btn-sm', onClick: exportHtmlReport },
+        { label: '📊 Data CSV', cls: 'btn btn-good btn-sm', onClick: exportCSV },
+        { label: '💾 Salinan index.html', cls: 'btn btn-amber btn-sm', onClick: downloadAppCopy },
+        { label: 'Tutup', cls: 'btn btn-soft btn-sm' }
+      ]
+    );
+  });
+
+  $('resetAllBtn').addEventListener('click', () => {
+    sfx.click();
+    openModal(
+      '🗑️ Set Semula Semua Rekod?',
+      'Semua markah betul dan salah bagi 300 soalan dalam Unit 1 hingga Unit 10 akan dipadamkan.',
+      [
+        {
+          label: 'Ya, Padam Semua', cls: 'btn btn-danger',
+          onClick: () => {
+            store.results = {};
+            saveStore();
+            updateTopScore();
+            buildQuizDeck();
+            renderStatsView();
+            showToast('Rekod telah diset semula.');
+          }
+        },
+        { label: 'Batal', cls: 'btn btn-soft' }
+      ]
+    );
+  });
+
+  /* =====================================================================
+     INIT
+     ===================================================================== */
+  populateUnitSelects();
+  updateToolButtons();
+  updateTopScore();
+  renderUnitCarousel();
+  renderUnitsGrid();
+  buildQuizDeck();
+})();
+</script>
+</body>
+</html>
+```
